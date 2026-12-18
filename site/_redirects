@@ -1,0 +1,5 @@
+# Mərkəzi Bankın rəsmi məzənnələri (ezamiyyə kalkulyatoru üçün, eyni domen üzərindən)
+/cbar/*  https://www.cbar.az/currencies/:splat  200
+
+# Köhnə ingilis səhifəsi → yeni ingilis versiyası
+/en.html  /en/  301

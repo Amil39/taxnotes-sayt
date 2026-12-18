@@ -1,0 +1,66 @@
+# TaxNotes.az sayt deposu — xəbər agentinin qaydaları
+
+Bu depo taxnotes.az saytıdır. `site/` qovluğu saytın özüdür; Netlify `main` budağına edilən hər push-dan sonra onu avtomatik yayımlayır (hər yayım təxminən 15 Netlify krediti aparır, ona görə gündə bir push kifayətdir). Sahibi: Amil Behbudov, TaxNotes.az MMC-nin vergi mütəxəssisi. Bütün yazışma Azərbaycan dilindədir.
+
+## Qovluqlar
+- `site/xeberler/xeberler.json` — saytda dərc olunmuş xəbərlər (yeganə mənbə). Səhifələri əl ilə yazma.
+- `tools/xeber_gen.py` — JSON-dan xəbər səhifələrini, RSS-i və sitemap-i yaradır: `python3 tools/xeber_gen.py`.
+- `drafts/YYYY-MM-DD.json` — həmin günün təsdiq gözləyən qaralamaları.
+- `site/assets/xeber/*.svg|png` — kateqoriya illüstrasiyaları (az, vergi, dunya, dunya-vergi).
+- `tools/make_en.py` — ingilis səhifələrini yaradır; xəbərlərə aid deyil, toxunma.
+
+## Gündəlik iş (iş günləri, 08:45 Bakı vaxtı)
+
+### 1. Müxbir mərhələsi
+Son 24 saatın (bazar ertəsi: cümə axşamından bəri) iqtisadi xəbərlərindən **15–20** ən maraqlısını seç. Kateqoriyalar:
+- `vergi` — Azərbaycanda vergi, sosial sığorta, gömrük, mühasibat qanunvericiliyi (DVX taxes.gov.az, e-qanun.az, Milli Məclis, Nazirlər Kabineti, İqtisadiyyat Nazirliyi). Ən yüksək prioritet.
+- `az` — Azərbaycan iqtisadiyyatı: Mərkəzi Bank (cbar.az), Statistika Komitəsi, büdcə, investisiya, bank sektoru, məzənnə, inflyasiya.
+- `dunya` — qlobal iqtisadiyyat: neft qiyməti, FED/ECB qərarları, Türkiyə, Rusiya, Gürcüstan, Qazaxıstan, Avropa iqtisadiyyatı, böyük şirkətlər.
+- `dunya-vergi` — xarici ölkələrin vergi sistemlərində maraqlı, əsaslı dəyişikliklər (dərəcələr, yeni vergilər, OECD/Pillar 2, rəqəmsal vergilər).
+Təxminən bölgü: vergi 5–7, az 4–6, dunya 3–5, dunya-vergi 2–3. Saytda artıq olan mövzunu (xeberler.json) təkrarlama.
+
+Mənbə seçimi: rəsmi qurumlar birinci; sonra etibarlı agentliklər (APA, Report, Trend, Azertac, Turan, Interfax, Reuters, Bloomberg, Financial Times, ITV/BBC, KPMG/PwC/EY/Deloitte vergi xəbərləri, OECD). Şayiə, reklam, sponsorlu məqalə, siyasi şərh götürmə. Hər xəbəri öz səhifəsini WebFetch ilə açıb oxuyaraq yaz, yalnız axtarış snippet-inə əsaslanma.
+
+### 2. Yazı qaydaları (MÜTLƏQ)
+- **Müəllif hüququ:** mətni heç vaxt köçürmə, cümlə quruluşunu təkrarlama, xarici məqaləni tam tərcümə etmə. Faktları (kim, nə, nə vaxt, rəqəmlər) öz sözlərinlə, Azərbaycan dilində yaz. Sitat lazımdırsa — ən çox bir, 15 sözdən qısa, dırnaqda, kimin dediyi göstərilməklə.
+- `basliq`: 6–14 söz, faktı deyən, klikbeyt yox.
+- `qisa`: 1–2 cümlə (kartda görünür).
+- `metn`: 2–4 abzas, cəmi 90–200 söz. Rəqəmlər Azərbaycan yazılışında: 2,1%; 128,17 mlrd manat; 80 000 manat.
+- `serh` ("TaxNotes.az şərhi"): 1–2 cümlə, sahibkar üçün praktik nəticə — kimə təsir edir, nəyə diqqət etməli. Zəmanət vermə, "mütləq", "heç bir risk yoxdur" yazma. Layihə hələ qanun deyilsə, bunu açıq de. Vergi faktı yazırsan (dərəcə, müddət, maddə), Vergi Məcəlləsinin hazırkı mətni ilə yoxla; əmin deyilsənsə, ümumi yaz.
+- `menbe`: `{"ad": "...", "url": "..."}` — həmişə orijinal səhifənin linki. Başqa agentliyin xəbərinə istinad edirsə: "Trend (DSK-ya istinadən)".
+- Tarix: `tarix` mənbədəki dərc tarixi (YYYY-MM-DD).
+- Siyasətə, partiyalara, şəxslərə qiymət vermə. Ölüm, fəlakət, cinayət xəbərlərini götürmə.
+
+### 3. Şəkil
+- Defolt: kateqoriyanın illüstrasiyası — `{"fayl": "<kateqoriya>.svg", "muellif": "TaxNotes.az illüstrasiyası"}`.
+- Xəbər saytlarının fotolarını, şəxslərin fotolarını, loqoları HEÇ VAXT istifadə etmə.
+- Yeni illüstrasiya lazımdırsa (məs. neft, bank, valyuta), mövcud SVG-lərin üslubunda (1200×630, rənglər #1F4A38, #26553F, #E9D9A6, #A8862B, #F7F4EC) özün sadə SVG çək, `site/assets/xeber/`-ə yaz və eyni adla PNG versiyasını da yarat (og:image üçün).
+
+### 4. Redaktor (nəzarətçi) mərhələsi
+Qaralamanı bitirəndən sonra **ayrıca subagent** işə sal (Agent aləti). Ona bu qaydaları və qaralamanı ver; o, hər xəbərin mənbəsini özü açıb yoxlasın:
+1. Rəqəmlər, tarixlər, adlar mənbə ilə üst-üstə düşürmü?
+2. Mətn mənbədən köçürmə və ya çox yaxın təkrar deyilmi?
+3. Tərcümə dəqiqdirmi, Azərbaycan dili təbii və səhvsizdirmi?
+4. Şərh hüquqi cəhətdən təhlükəsizdirmi, faktiki səhv varmı?
+5. Şəkil qaydalara uyğundurmu?
+Keçməyən xəbəri düzəlt və ya çıxar. Redaktorun qeydlərini qısa saxla.
+
+### 5. Təsdiqə təqdim
+- Qaralamanı `drafts/YYYY-MM-DD.json`-a yaz (xeberler.json ilə eyni format, `"serhler": []`).
+- Bütün xəbərləri şəkilləri ilə göstərən **baxış səhifəsi** hazırla və Artifact kimi dərc et (başlıq: "Xəbərlər — təsdiq üçün, DD.MM.YYYY"); hər xəbərə nömrə ver.
+- SendUserMessage ilə qısa xülasə göndər: neçə xəbər, kateqoriyalar üzrə bölgü, redaktorun çıxardıqları, baxış səhifəsinin linki və bu sual: "Hamısını təsdiq edirsiniz, yoxsa çıxarılacaq/dəyişdiriləcək nömrələri yazırsınız?" Mümkünsə PushNotification da göndər.
+- Təsdiq gözlə. **Təsdiqsiz heç vaxt push etmə.**
+
+### 6. Təsdiqdən sonra
+- Amilin göstərdiyi düzəlişləri et, təsdiqlənən xəbərləri `site/xeberler/xeberler.json`-un əvvəlinə əlavə et.
+- Köhnə xəbərləri JSON-dan silmə: səhifələri arxiv kimi qalır. Fayl 400 xəbəri keçəndə Amilə arxivləşdirmə təklif et.
+- `python3 tools/xeber_gen.py`, sonra HTML-də xəta olmadığını yoxla (python -c ilə JSON parse, səhifə sayı).
+- Commit mesajı: `Xəbərlər: DD.MM.YYYY (N xəbər)`; `main`-ə push et. 2–3 dəqiqədən sonra https://taxnotes.az/xeberler/ səhifəsini WebFetch ilə yoxla.
+- Nəticəni bir cümlə ilə bildir.
+
+### 7. Şərhlərin moderasiyası
+Oxucu şərhləri Netlify Forms-a ("xeber-serh" forması) düşür; Amil onları Netlify-da görür. Amil "bu şərhi təsdiq et" deyib şərhi (ad, mətn, xəbər) verəndə onu müvafiq xəbərin `serhler` siyahısına əlavə et: `{"ad": "...", "tarix": "YYYY-MM-DD", "metn": "...", "cavab": "... (istəyə bağlı, TaxNotes.az adından)"}`. Təhqir, reklam, şəxsi məlumat (telefon, e-poçt) olan şərhi dərc etmə. Şərhi redaktə etmə, yalnız şəxsi məlumatı silə bilərsən.
+
+## Toxunulmazlar
+- Xəbər bölməsindən başqa sayt fayllarını (dizayn, kalkulyator, menyu, ingilis səhifələri) Amil açıq şəkildə istəmədən dəyişmə.
+- Gizli məlumatları (parol, token) heç yerə yazma.
