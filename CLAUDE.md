@@ -32,9 +32,30 @@ Mənbə seçimi: rəsmi qurumlar birinci; sonra etibarlı agentliklər (APA, Rep
 - Siyasətə, partiyalara, şəxslərə qiymət vermə. Ölüm, fəlakət, cinayət xəbərlərini götürmə.
 
 ### 3. Şəkil
-- Defolt: kateqoriyanın illüstrasiyası — `{"fayl": "<kateqoriya>.svg", "muellif": "TaxNotes.az illüstrasiyası"}`.
-- Xəbər saytlarının fotolarını, şəxslərin fotolarını, loqoları HEÇ VAXT istifadə etmə.
-- Yeni illüstrasiya lazımdırsa (məs. neft, bank, valyuta), mövcud SVG-lərin üslubunda (1200×630, rənglər #1F4A38, #26553F, #E9D9A6, #A8862B, #F7F4EC) özün sadə SVG çək, `site/assets/xeber/`-ə yaz və eyni adla PNG versiyasını da yarat (og:image üçün).
+**Əsas qayda: hər xəbərə mövzusuna uyğun, pulsuz və qanuni istifadə olunan foto tap.** Uyğun foto tapılmasa, kateqoriya illüstrasiyasından istifadə et.
+
+İcazəli mənbələr (yalnız bunlar):
+- **Unsplash** (unsplash.com) — Unsplash Lisenziyası; şəkli `images.unsplash.com/...` ünvanı ilə birbaşa göstərmək (hotlink) icazəlidir.
+- **Pexels** (pexels.com) — Pexels Lisenziyası; `images.pexels.com/...` ünvanı.
+- **Wikimedia Commons** (commons.wikimedia.org) — yalnız Public Domain, CC0, CC BY, CC BY-SA lisenziyalı fayllar; müəllif və lisenziya mütləq yazılır; `upload.wikimedia.org/...` ünvanı.
+Pixabay, Google Şəkillər, xəbər saytları, sosial şəbəkələr, Getty/Shutterstock və s. QADAĞANDIR.
+
+Foto seçimi:
+- Mövzunu ümumi göstərən foto seç: neft platforması, bank binası, əskinaslar, konteyner limanı, ofisdə mühasib, kalkulyator və sənədlər, birja ekranı, şəhər mənzərəsi və s. Fotonun səhifəsini WebFetch ilə açıb lisenziyanı və müəllifi yoxla.
+- Tanınan şəxslərin (siyasətçi, məmur, məşhur) və ya üzü aydın görünən adamların fotolarını götürmə — foto xəbərlə əlaqəli olmayan insanı xəbərə bağlayır. Brend loqosu fotonun əsas mövzusu olmasın.
+- Foto xəbərin hadisəsini göstərirmiş kimi təqdim olunmamalıdır (məs. "Mərkəzi Bankın iclası" yox, ümumi bank binası). Oxucunu çaşdırmayan, illüstrativ foto olsun.
+- Ölçü parametri əlavə et: Unsplash üçün `?w=1200&q=80&fit=crop`, Pexels üçün `?auto=compress&cs=tinysrgb&w=1200`.
+- Eyni gündə eyni fotonu iki xəbərdə işlətmə.
+
+JSON formatı — foto ilə:
+`"sekil": {"url": "<birbaşa şəkil ünvanı>", "sehife": "<fotonun səhifəsi>", "muellif": "Ad Soyad / Unsplash", "lisenziya": "Unsplash Lisenziyası", "alt": "<şəkildə nə var, Azərbaycan dilində>"}`
+Foto yüklənməsə, səhifə avtomatik kateqoriya illüstrasiyasını göstərir.
+
+İllüstrasiya ilə (foto tapılmayanda):
+`"sekil": {"fayl": "<kateqoriya>.svg", "muellif": "TaxNotes.az illüstrasiyası"}`
+Yeni illüstrasiya lazımdırsa, mövcud SVG-lərin üslubunda (1200×630, rənglər #1F4A38, #26553F, #E9D9A6, #A8862B, #F7F4EC) özün sadə SVG çək, `site/assets/xeber/`-ə yaz və eyni adla PNG versiyasını da yarat.
+
+Baxış səhifəsində hər xəbərin fotosunu, müəllifini və lisenziyasını göstər ki, Amil təsdiqləməzdən əvvəl görsün.
 
 ### 4. Redaktor (nəzarətçi) mərhələsi
 Qaralamanı bitirəndən sonra **ayrıca subagent** işə sal (Agent aləti). Ona bu qaydaları və qaralamanı ver; o, hər xəbərin mənbəsini özü açıb yoxlasın:
@@ -42,7 +63,7 @@ Qaralamanı bitirəndən sonra **ayrıca subagent** işə sal (Agent aləti). On
 2. Mətn mənbədən köçürmə və ya çox yaxın təkrar deyilmi?
 3. Tərcümə dəqiqdirmi, Azərbaycan dili təbii və səhvsizdirmi?
 4. Şərh hüquqi cəhətdən təhlükəsizdirmi, faktiki səhv varmı?
-5. Şəkil qaydalara uyğundurmu?
+5. Foto icazəli mənbədəndirmi, lisenziya və müəllif düzgün yazılıbmı, ünvan açılırmı, foto mövzuya uyğundur və tanınan şəxs yoxdurmu?
 Keçməyən xəbəri düzəlt və ya çıxar. Redaktorun qeydlərini qısa saxla.
 
 ### 5. Təsdiqə təqdim

@@ -78,9 +78,30 @@ def page(title, desc, canon, og_img, ld, body, extra_head=''):
 '''
 
 
+def img_src(n):
+    """Foto varsa onun ünvanı, yoxdursa kateqoriya illüstrasiyası."""
+    sk = n['sekil']
+    return sk['url'] if sk.get('url') else '../assets/xeber/' + sk.get('fayl', n['kateqoriya'] + '.svg')
+
+
+def img_fallback(n):
+    return f"this.onerror=null;this.src='../assets/xeber/{n['kateqoriya']}.svg'"
+
+
+def img_caption(n):
+    sk = n['sekil']
+    if sk.get('url'):
+        who = E(sk.get('muellif', ''))
+        lic = E(sk.get('lisenziya', ''))
+        page = sk.get('sehife')
+        txt = f'Foto: {who}' + (f' ({lic})' if lic else '')
+        return f'<a href="{E(page)}" target="_blank" rel="noopener nofollow">{txt}</a>' if page else txt
+    return 'Şəkil: ' + E(sk.get('muellif', 'TaxNotes.az illüstrasiyası'))
+
+
 def card(n):
     return (f'<a class="xb-card" href="{n["slug"]}.html" data-kat="{n["kateqoriya"]}">'
-            f'<img src="../assets/xeber/{E(n["sekil"]["fayl"])}" alt="" width="600" height="315" loading="lazy"/>'
+            f'<img src="{E(img_src(n))}" alt="" width="600" height="315" loading="lazy" onerror="{img_fallback(n)}"/>'
             f'<span class="xb-meta"><span class="xb-kat">{KAT[n["kateqoriya"]]}</span><time datetime="{n["tarix"]}">{tarix(n["tarix"])}</time></span>'
             f'<h2>{E(n["basliq"])}</h2><p>{E(n["qisa"])}</p></a>')
 
@@ -99,7 +120,7 @@ def serhler_html(n):
 
 def article(n, rel):
     url = f'{BASE}xeberler/{n["slug"]}.html'
-    img_png = f'{BASE}assets/xeber/{n["sekil"]["fayl"].rsplit(".", 1)[0]}.png'
+    img_png = n['sekil']['url'] if n['sekil'].get('url') else f'{BASE}assets/xeber/{n["sekil"].get("fayl", n["kateqoriya"] + ".svg").rsplit(".", 1)[0]}.png'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "NewsArticle", "headline": n['basliq'], "datePublished": n['tarix'], "inLanguage": "az",
          "image": img_png, "description": n['qisa'], "mainEntityOfPage": url,
@@ -118,7 +139,7 @@ def article(n, rel):
 <p class="xb-meta"><span class="xb-kat">{KAT[n["kateqoriya"]]}</span><time datetime="{n["tarix"]}">{tarix(n["tarix"])}</time></p>
 <h1>{E(n["basliq"])}</h1>
 <p class="xb-lead">{E(n["qisa"])}</p>
-<figure class="xb-fig"><img src="../assets/xeber/{E(n["sekil"]["fayl"])}" alt="{E(KAT[n["kateqoriya"]])} — illüstrasiya" width="1200" height="630"/><figcaption>Şəkil: {E(n["sekil"]["muellif"])}</figcaption></figure>
+<figure class="xb-fig"><img src="{E(img_src(n))}" alt="{E(n["sekil"].get("alt") or KAT[n["kateqoriya"]] + " — illüstrasiya")}" width="1200" height="630" onerror="{img_fallback(n)}"/><figcaption>{img_caption(n)}</figcaption></figure>
 <div class="xb-body">{paras}</div>
 <aside class="xb-take" aria-label="TaxNotes.az şərhi"><p class="xb-take-h">TaxNotes.az şərhi</p><p>{E(n["serh"])}</p><a class="btn btn-primary" href="../elaqe.html">Sualınız var? Bizə yazın</a></aside>
 <p class="xb-source">Mənbə: <a href="{E(n["menbe"]["url"])}" target="_blank" rel="noopener nofollow">{E(n["menbe"]["ad"])} ↗</a></p>
