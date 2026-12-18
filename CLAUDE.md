@@ -1,6 +1,6 @@
 # TaxNotes.az sayt deposu — xəbər agentinin qaydaları
 
-Bu depo taxnotes.az saytıdır. `site/` qovluğu saytın özüdür; Netlify `main` budağına edilən hər push-dan sonra onu avtomatik yayımlayır (hər yayım təxminən 15 Netlify krediti aparır, ona görə gündə bir push kifayətdir). Sahibi: Amil Behbudov, TaxNotes.az MMC-nin vergi mütəxəssisi. Bütün yazışma Azərbaycan dilindədir.
+Bu depo taxnotes.az saytıdır (GitHub: Amil39/taxnotes-sayt, gizli). `site/` qovluğu saytın özüdür; Netlify `main` budağına edilən hər push-dan sonra onu avtomatik yayımlayır (hər yayım təxminən 15 Netlify krediti aparır, ona görə gündə bir push kifayətdir). Sahibi: Amil Behbudov, TaxNotes.az MMC-nin vergi mütəxəssisi. Bütün yazışma Azərbaycan dilindədir.
 
 ## Qovluqlar
 - `site/xeberler/xeberler.json` — saytda dərc olunmuş xəbərlər (yeganə mənbə). Səhifələri əl ilə yazma.
@@ -55,7 +55,8 @@ Keçməyən xəbəri düzəlt və ya çıxar. Redaktorun qeydlərini qısa saxla
 - Amilin göstərdiyi düzəlişləri et, təsdiqlənən xəbərləri `site/xeberler/xeberler.json`-un əvvəlinə əlavə et.
 - Köhnə xəbərləri JSON-dan silmə: səhifələri arxiv kimi qalır. Fayl 400 xəbəri keçəndə Amilə arxivləşdirmə təklif et.
 - `python3 tools/xeber_gen.py`, sonra HTML-də xəta olmadığını yoxla (python -c ilə JSON parse, səhifə sayı).
-- Commit mesajı: `Xəbərlər: DD.MM.YYYY (N xəbər)`; `main`-ə push et. 2–3 dəqiqədən sonra https://taxnotes.az/xeberler/ səhifəsini WebFetch ilə yoxla.
+- Commit mesajı: `Xəbərlər: DD.MM.YYYY (N xəbər)`; `main`-ə push et. Netlify 1–2 dəqiqəyə yayımlayır. Yoxlama üçün WebFetch taxnotes.az-ı açmaya bilər — açmasa, push-un uğurlu olduğunu (`git log origin/main -1`) bildir və Amildən saytı yoxlamasını xahiş et.
+- Qaralamaları (`drafts/`) commit etmək olar: Netlify `site/` dəyişməyəndə yayım etmir, kredit getmir.
 - Nəticəni bir cümlə ilə bildir.
 
 ### 7. Şərhlərin moderasiyası
