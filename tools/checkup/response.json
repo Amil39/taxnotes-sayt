@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "total": {
+    "index": 60,
+    "level": "Çox yüksək",
+    "count": 15,
+    "unknown": 1
+  },
+  "areas": [
+    {
+      "name": "Maliyyə və mənfəət",
+      "index": 67,
+      "level": "Çox yüksək",
+      "count": 3,
+      "unknown": 0
+    },
+    {
+      "name": "Vergilər",
+      "index": 42,
+      "level": "Yüksək",
+      "count": 4,
+      "unknown": 1
+    },
+    {
+      "name": "Pul vəsaitləri",
+      "index": 100,
+      "level": "Kritik",
+      "count": 3,
+      "unknown": 0
+    },
+    {
+      "name": "Müştəri və təchizatçı borcları",
+      "index": 50,
+      "level": "Yüksək",
+      "count": 2,
+      "unknown": 0
+    },
+    {
+      "name": "Anbar və maya dəyəri",
+      "index": 100,
+      "level": "Kritik",
+      "count": 2,
+      "unknown": 0
+    },
+    {
+      "name": "Daxili nəzarət",
+      "index": 17,
+      "level": "Orta",
+      "count": 2,
+      "unknown": 0
+    }
+  ],
+  "limited": false,
+  "unknown": [
+    11
+  ],
+  "portraits": [
+    {
+      "name": "Uçotun bərpasına ehtiyac ola bilər",
+      "ids": [
+        5,
+        6,
+        7,
+        8,
+        12,
+        13
+      ]
+    },
+    {
+      "name": "Gizli zərər ehtimalı",
+      "ids": [
+        7,
+        8,
+        12
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "W1",
+      "text": "Vergi bildirişinin statusunu və cavab müddətini dərhal dəqiqləşdirin.",
+      "ids": [
+        10
+      ]
+    },
+    {
+      "code": "W3",
+      "text": "Əhəmiyyətli xərclərin uçotunu və sənədlərini yoxlayın.",
+      "ids": [
+        12
+      ]
+    }
+  ],
+  "links": [
+    {
+      "code": "R1",
+      "text": "Mənfəət hesabatının əsasını yoxlayın. Maya dəyəri və xərclər natamam ola bilər.",
+      "ids": [
+        1,
+        8,
+        12
+      ]
+    },
+    {
+      "code": "R2",
+      "text": "Şəxsi vəsaitlərlə kassa qalığını birlikdə yoxlayın.",
+      "ids": [
+        6,
+        13
+      ]
+    },
+    {
+      "code": "R3",
+      "text": "Müştəri borclarında ödənişlərin səhv bölüşdürülməsi mümkündür.",
+      "ids": [
+        3,
+        5
+      ]
+    },
+    {
+      "code": "R4",
+      "text": "Mal qalığındakı fərqlər satışın maya dəyərinə və mənfəətə təsir edə bilər.",
+      "ids": [
+        7,
+        8
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": 10,
+      "title": "Vergi bildirişləri",
+      "reason": "Açıq qalan məsələlər var.",
+      "action": "Elektron kabinetdə son bildirişi, cavab müddətini, qərarı və şəxsi hesabdakı vəziyyəti yoxlayın."
+    },
+    {
+      "id": 12,
+      "title": "Xərclər",
+      "reason": "Faktiki və qeydə alınmış xərclər ciddi fərqlənir.",
+      "action": "Son ayın ən böyük xərclərini ödənişlər və ilkin sənədlərlə müqayisə edin."
+    },
+    {
+      "id": 8,
+      "title": "Maya dəyəri",
+      "reason": "Maya dəyərini hesablamırıq.",
+      "action": "Bir məhsul və ya xidmət üzrə material, əmək və aidiyyəti digər xərcləri yenidən hesablayın."
+    }
+  ],
+  "service": "Prioritet sahələr üzrə ətraflı Check-up",
+  "note": "Nəticə cavablarınıza əsaslanan ilkin qiymətləndirmədir. İndeks pozuntu ehtimalını faizlə göstərmir. Faktiki vəziyyəti müəyyən etmək üçün sənədlər mütəxəssis tərəfindən yoxlanmalıdır."
+}

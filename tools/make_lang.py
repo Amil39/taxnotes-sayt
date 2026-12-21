@@ -9,6 +9,8 @@ from i18n_ru import T as T_RU
 import pathlib
 ROOT = str(pathlib.Path(__file__).resolve().parent.parent / 'site')
 BASE = 'https://taxnotes.az/'
+# Yalnız AZ olan səhifələr (dil düyməsi EN/RU Check-Up səhifəsinə aparır)
+AZ_ONLY_CU = ('risk-testi.html',)
 PAGES = ['index.html', 'xidmetler.html', 'checkup.html', 'paketler.html', 'haqqimizda.html',
          'suallar.html', 'elaqe.html', 'vergi-teqvimi.html', 'lugat.html', 'kecidler.html', 'mexfilik.html']
 LANGS = ['en', 'ru']
@@ -70,7 +72,7 @@ def lang_switch(soup, page, cur):
         box.clear()
         for L in ['az'] + LANGS:
             if cur == 'az':
-                href = page if L == 'az' else (L + '/' if page in ('index.html', 'kalkulyator.html') else L + '/' + page)
+                href = page if L == 'az' else (L + '/' if page in ('index.html', 'kalkulyator.html') else (L + '/checkup.html' if page in AZ_ONLY_CU else L + '/' + page))
             else:
                 up = '../' if page == 'index.html' else '../' + page
                 href = up if L == 'az' else (('./' if page == 'index.html' else page) if L == cur else ('../' + L + '/' + ('' if page == 'index.html' else page)))
@@ -129,10 +131,10 @@ def build_lang(page, L):
             v = el.get(at)
             if not v or re.match(r'^(https?:|mailto:|tel:|#|data:|//)', v): continue
             if v.startswith('assets/'): el[at] = '../' + v
-            elif v.split('#')[0] == 'kalkulyator.html': el[at] = '../' + v
+            elif v.split('#')[0] in ('kalkulyator.html',) + AZ_ONLY_CU: el[at] = '../' + v
             elif v.split('#')[0] == 'en.html': el[at] = 'index.html'
     # kalkulyator linkinə qeyd: yalnız AZ
-    for a in soup.find_all('a', href=re.compile(r'^\.\./kalkulyator')):
+    for a in soup.find_all('a', href=re.compile(r'^\.\./(kalkulyator|risk-testi)')):
         a['hreflang'] = 'az'
     # JSON-LD
     for s in soup.find_all('script', type='application/ld+json'):
@@ -149,7 +151,7 @@ def build_lang(page, L):
 def fix_az(page):
     p = os.path.join(ROOT, page)
     soup = BeautifulSoup(open(p, encoding='utf-8').read(), 'html.parser')
-    if page != 'kalkulyator.html':
+    if page not in ('kalkulyator.html',) + AZ_ONLY_CU:
         set_alternates(soup, page, 'az')
     else:
         for l in soup.head.find_all('link', rel='alternate'): l.decompose()
@@ -165,7 +167,7 @@ CUR = 'en'
 for L in LANGS:
     for pg in PAGES:
         build_lang(pg, L)
-for pg in PAGES + ['kalkulyator.html']:
+for pg in PAGES + ['kalkulyator.html'] + list(AZ_ONLY_CU):
     fix_az(pg)
 print('missing:', len(missing))
 import json as _j
@@ -183,7 +185,8 @@ def write_sitemap():
                        for h, u in [('az', az_url(pg))] + [(L, l_url(pg, L)) for L in LANGS])
         for u in [az_url(pg)] + [l_url(pg, L) for L in LANGS]:
             rows.append(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod>{alts}\n  </url>')
-    rows.append(f'  <url><loc>{BASE}kalkulyator.html</loc><lastmod>{today}</lastmod></url>')
+    for pg in ['kalkulyator.html'] + list(AZ_ONLY_CU):
+        rows.append(f'  <url><loc>{BASE}{pg}</loc><lastmod>{today}</lastmod></url>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + '\n'.join(rows) + '\n</urlset>\n')

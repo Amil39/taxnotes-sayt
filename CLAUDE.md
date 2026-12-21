@@ -8,6 +8,7 @@ Bu depo taxnotes.az saytıdır (GitHub: Amil39/taxnotes-sayt, açıq depo — gi
 - `drafts/YYYY-MM-DD.json` — həmin günün təsdiq gözləyən qaralamaları.
 - `site/assets/xeber/*.svg|png` — kateqoriya illüstrasiyaları (az, vergi, dunya, dunya-vergi).
 - `tools/make_lang.py` — AZ səhifələrdən ingilis (`site/en/`) və rus (`site/ru/`) versiyalarını, sayt xəritəsini yaradır (lüğətlər: `tools/i18n_en.py`, `tools/i18n_ru.py`). Xəbərlərə aid deyil, toxunma. Xəbər bölməsi yalnız azərbaycancadır.
+- `site/risk-testi.html`, `site/assets/risk-*.js`, `tools/checkup/` — vergi risk testi (komandanın paketi). Toxunma; suallar dəyişəndə: `node tools/checkup/test.js && python3 tools/checkup/build.py`.
 - `tools/xeber_gen.py` ana səhifədəki "Son xəbərlər" blokunu da yeniləyir.
 
 ## Gündəlik iş (iş günləri, 08:45 Bakı vaxtı)

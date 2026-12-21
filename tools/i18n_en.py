@@ -410,3 +410,6 @@ T.update({
 })
 
 T["Hesabla →"] = "Calculate →"
+T["Sənədləri göndərməzdən əvvəl: vergi risk testi"] = "Before sending documents: a free tax risk test"
+T["15 qısa sualla uçotunuzun risk səviyyəsini və ilk addımları öyrənin. Qeydiyyat yoxdur, cavablar heç yerə göndərilmir."] = "15 short questions show your accounting risk level and first steps. No sign-up; your answers are not sent anywhere. The test is in Azerbaijani."
+T["Testə başla →"] = "Start the test (AZ) →"

@@ -31,7 +31,9 @@
 <link href="https://taxnotes.az/" hreflang="x-default" rel="alternate"/>
 <link href="https://taxnotes.az/en/" rel="canonical"/>
 <meta content="https://taxnotes.az/en/" property="og:url"/>
-<link href="../assets/favicon.png" rel="icon" type="image/png"/>
+<link href="../assets/favicon.ico" rel="icon" sizes="48x48"/>
+<link href="../assets/favicon-96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="../assets/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="../assets/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -43,7 +45,12 @@
   "@type": "ProfessionalService",
   "name": "TaxNotes.az LLC",
   "url": "https://taxnotes.az/en/",
-  "logo": "https://taxnotes.az/assets/logo.png",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://taxnotes.az/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+  },
   "description": "Bookkeeping and tax accounting, tax returns, tax disputes, Tax Check-Up and legal services.",
   "telephone": "+994993038060",
   "address": {
@@ -61,7 +68,28 @@
   "areaServed": "AZ",
   "sameAs": [
     "https://www.instagram.com/taxnotes.az/"
-  ]
+  ],
+  "@id": "https://taxnotes.az/#organization",
+  "image": "https://taxnotes.az/assets/og-image.png",
+  "alternateName": "TaxNotes.az"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://taxnotes.az/#website",
+  "name": "TaxNotes.az",
+  "alternateName": "TaxNotes",
+  "url": "https://taxnotes.az/en/",
+  "inLanguage": [
+    "az",
+    "en",
+    "ru"
+  ],
+  "publisher": {
+    "@id": "https://taxnotes.az/#organization"
+  }
 }
 </script>
 </head>

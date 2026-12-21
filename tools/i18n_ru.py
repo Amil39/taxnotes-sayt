@@ -402,3 +402,6 @@ T = {
 "Amil Behbudov": "Амиль Бехбудов"
 }
 T["Hesabla →"] = "Рассчитать →"
+T["Sənədləri göndərməzdən əvvəl: vergi risk testi"] = "До отправки документов: бесплатный тест налоговых рисков"
+T["15 qısa sualla uçotunuzun risk səviyyəsini və ilk addımları öyrənin. Qeydiyyat yoxdur, cavablar heç yerə göndərilmir."] = "15 коротких вопросов покажут уровень риска в вашем учёте и первые шаги. Без регистрации, ответы никуда не отправляются. Тест на азербайджанском языке."
+T["Testə başla →"] = "Начать тест (на азерб.) →"
