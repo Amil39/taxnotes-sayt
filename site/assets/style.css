@@ -461,3 +461,23 @@ h1, h2, h3, .h2 { font-weight: 600; letter-spacing: 0; }
 h1, h2, h3 { overflow-wrap: break-word; }
 html[lang="ru"] h1, html[lang="ru"] h2 { hyphens: auto; -webkit-hyphens: auto; }
 @media (max-width: 380px) { html[lang="ru"] .hero h1 { font-size: 34px; } }
+
+/* 2026-12-21: kalkulyator seçimi — qruplaşdırılmış siyahı (kompüter), açılan menyu (telefon) */
+.calc-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.calc-nav { position: sticky; top: 96px; }
+.calc-pick { display: none; }
+.calc-list { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.calc-gh { margin: 12px 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); }
+.calc-gh:first-child { margin-top: 4px; }
+.calc-list [role="tab"] { font: inherit; font-size: 16px; font-weight: 600; text-align: left; padding: 10px 12px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.calc-list [role="tab"]:hover { background: var(--paper); color: var(--ink); }
+.calc-list [role="tab"][aria-selected="true"] { background: var(--navy); color: #fff; }
+.calc-list [role="tab"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.calc-main > .calc { margin-top: 0; }
+@media (max-width: 860px) {
+  .calc-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .calc-nav { position: static; }
+  .calc-list { display: none; }
+  .calc-pick { display: grid; gap: 6px; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .calc-pick select { font: inherit; font-size: 17px; font-weight: 600; padding: 14px 44px 14px 16px; min-height: 52px; border: 2px solid var(--navy); border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231F4A38' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 16px center; -webkit-appearance: none; appearance: none; color: var(--ink); }
+}

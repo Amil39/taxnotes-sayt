@@ -96,19 +96,14 @@
 </section>
 <section class="sec">
 <div class="wrap">
-<div aria-label="Kalkulyatorlar" class="tabs" role="tablist">
-<button aria-controls="p-emek" aria-selected="true" id="tab-emek" role="tab" type="button">Əmək haqqı</button>
-<button aria-controls="p-sade" aria-selected="false" id="tab-sade" role="tab" tabindex="-1" type="button">Sadələşdirilmiş vergi</button>
-<button aria-controls="p-edv" aria-selected="false" id="tab-edv" role="tab" tabindex="-1" type="button">ƏDV</button>
-<button aria-controls="p-menfeet" aria-selected="false" id="tab-menfeet" role="tab" tabindex="-1" type="button">Mənfəət / gəlir vergisi</button>
-<button aria-controls="p-div" aria-selected="false" id="tab-div" role="tab" tabindex="-1" type="button">Dividend</button>
-<button aria-controls="p-fs" aria-selected="false" id="tab-fs" role="tab" tabindex="-1" type="button">Fərdi sahibkar: MDSS və İTS</button>
-<button aria-controls="p-mez" aria-selected="false" id="tab-mez" role="tab" tabindex="-1" type="button">Məzuniyyət</button>
-<button aria-controls="p-xeste" aria-selected="false" id="tab-xeste" role="tab" tabindex="-1" type="button">Xəstəlik vərəqəsi</button>
-<button aria-controls="p-ezam" aria-selected="false" id="tab-ezam" role="tab" tabindex="-1" type="button">Ezamiyyə</button>
-<button aria-controls="p-faiz" aria-selected="false" id="tab-faiz" role="tab" tabindex="-1" type="button">Gecikmə faizi</button>
-</div>
-<div aria-labelledby="tab-emek" class="calc" id="p-emek" role="tabpanel">
+<div class="calc-layout">
+<nav aria-label="Kalkulyator seçimi" class="calc-nav">
+<label class="calc-pick" for="calc-select"><span>Hesabla</span>
+<select id="calc-select"><optgroup label="İşçi və əməkhaqqı"><option value="emek">Əmək haqqı</option><option value="mez">Məzuniyyət</option><option value="xeste">Xəstəlik vərəqəsi</option><option value="ezam">Ezamiyyə</option></optgroup><optgroup label="Vergilər"><option value="edv">ƏDV</option><option value="sade">Sadələşdirilmiş vergi</option><option value="menfeet">Mənfəət / gəlir vergisi</option><option value="div">Dividend</option><option value="fs">Fərdi sahibkar: MDSS və İTS</option></optgroup><optgroup label="Cərimə və faiz"><option value="faiz">Gecikmə faizi</option></optgroup></select>
+</label>
+<div aria-label="Kalkulyatorlar" aria-orientation="vertical" class="calc-list" role="tablist"><p class="calc-gh" role="presentation">İşçi və əməkhaqqı</p><button aria-controls="p-emek" aria-selected="true" id="tab-emek" role="tab" type="button">Əmək haqqı</button><button aria-controls="p-mez" aria-selected="false" id="tab-mez" role="tab" tabindex="-1" type="button">Məzuniyyət</button><button aria-controls="p-xeste" aria-selected="false" id="tab-xeste" role="tab" tabindex="-1" type="button">Xəstəlik vərəqəsi</button><button aria-controls="p-ezam" aria-selected="false" id="tab-ezam" role="tab" tabindex="-1" type="button">Ezamiyyə</button><p class="calc-gh" role="presentation">Vergilər</p><button aria-controls="p-edv" aria-selected="false" id="tab-edv" role="tab" tabindex="-1" type="button">ƏDV</button><button aria-controls="p-sade" aria-selected="false" id="tab-sade" role="tab" tabindex="-1" type="button">Sadələşdirilmiş vergi</button><button aria-controls="p-menfeet" aria-selected="false" id="tab-menfeet" role="tab" tabindex="-1" type="button">Mənfəət / gəlir vergisi</button><button aria-controls="p-div" aria-selected="false" id="tab-div" role="tab" tabindex="-1" type="button">Dividend</button><button aria-controls="p-fs" aria-selected="false" id="tab-fs" role="tab" tabindex="-1" type="button">Fərdi sahibkar: MDSS və İTS</button><p class="calc-gh" role="presentation">Cərimə və faiz</p><button aria-controls="p-faiz" aria-selected="false" id="tab-faiz" role="tab" tabindex="-1" type="button">Gecikmə faizi</button></div>
+</nav>
+<div class="calc-main"><div aria-labelledby="tab-emek" class="calc" id="p-emek" role="tabpanel">
 <form id="f-pay" novalidate="">
 <div aria-label="Hesablama istiqaməti" class="seg" role="radiogroup">
 <label><input checked="" name="pay-mode" type="radio" value="gross"/><span>Hesablanandan → əlinə</span></label>
@@ -146,8 +141,7 @@
 </table>
 <p class="calc-next">Əmək haqqı hər ay hesablanır, tutulmalar köçürülür və vahid bəyannamə ilə təqdim olunur. Məzuniyyət, xəstəlik vərəqəsi və xitam hesablaşmaları da bura daxildir. Bu prosesi tam olaraq bizə həvalə edə bilərsiniz. <a href="xidmetler.html#emekhaqqi">Əməkhaqqı və kadr uçotu xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-sade" class="calc" hidden="" id="p-sade" role="tabpanel">
+</div><div aria-labelledby="tab-sade" class="calc" hidden="" id="p-sade" role="tabpanel">
 <form id="f-sade" novalidate="">
 <label class="fld" for="sade-amount">Rüb ərzində əldə edilən vəsait (dövriyyə), ₼
           <input autocomplete="off" id="sade-amount" inputmode="decimal" type="text" value="30000"/>
@@ -164,8 +158,7 @@
 <p class="tq-note">Ardıcıl 12 ayda dövriyyə 200 000 ₼-dan çox olarsa, ƏDV qeydiyyatına alınmaq öhdəliyi yaranır. Həddə yaxınlaşırsınızsa, vaxtında planlaşdırmaq üçün bizimlə əlaqə saxlayın.</p>
 <p class="calc-next">Sadələşdirilmiş vergi bəyannaməsi hər rüb təqdim olunur. Dövriyyənin düzgün uçotu və vaxtında təqdimatı cərimə riskini aradan qaldırır. <a href="xidmetler.html#beyannameler">Bəyannamələr və hesabatlar xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-edv" class="calc" hidden="" id="p-edv" role="tabpanel">
+</div><div aria-labelledby="tab-edv" class="calc" hidden="" id="p-edv" role="tabpanel">
 <form id="f-edv" novalidate="">
 <div aria-label="ƏDV əməliyyatı" class="seg" role="radiogroup">
 <label><input checked="" name="edv-mode" type="radio" value="add"/><span>ƏDV əlavə et</span></label>
@@ -184,8 +177,7 @@
 </div>
 <p class="calc-next">ƏDV ödəyicisi hər ay bəyannamə təqdim edir. E-qaimələr, ƏDV depozit hesabı və uçot arasındakı fərqlər uyğunsuzluq məktublarının ən çox yayılmış səbəbidir. <a href="xidmetler.html#muhasibat">Mühasibat və vergi uçotu xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-fs" class="calc" hidden="" id="p-fs" role="tabpanel">
+</div><div aria-labelledby="tab-fs" class="calc" hidden="" id="p-fs" role="tabpanel">
 <form id="f-fs" novalidate="">
 <label class="fld" for="fs-amount">Ay ərzində əldə edilən gəlir (dövriyyə, xərclər çıxılmadan), ₼
           <input autocomplete="off" id="fs-amount" inputmode="decimal" type="text" value="3000"/>
@@ -207,8 +199,7 @@
 </table>
 <p class="calc-next">Bu məbləğlər yalnız sahibkarın özünə görədir. İşçiləriniz üçün sosial ödənişlər "Əmək haqqı" bölməsində ayrıca hesablanır. Sabit qəbz və ya fərqlənmə nişanı ilə işləyən fəaliyyətlərə və kənd təsərrüfatına xüsusi qaydalar tətbiq olunur. <a href="xidmetler.html#beyannameler">Bəyannamə və ödənişləri bizə həvalə edin →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-mez" class="calc" hidden="" id="p-mez" role="tabpanel">
+</div><div aria-labelledby="tab-mez" class="calc" hidden="" id="p-mez" role="tabpanel">
 <form id="f-mez" novalidate="">
 <label class="fld" for="mez-sum">Məzuniyyətdən əvvəlki 12 təqvim ayında hesablanmış əmək haqqının cəmi, ₼
           <input autocomplete="off" id="mez-sum" inputmode="decimal" type="text" value="12000"/>
@@ -230,8 +221,7 @@
 <p class="tq-note">Məbləğ vergilərdən əvvəldir. Məzuniyyət haqqı aid olduğu ayların əmək haqqı ilə birlikdə gəlir vergisinə və sosial ödənişlərə cəlb olunur. Orta əmək haqqına hansı ödənişlərin daxil olduğunu Nazirlər Kabinetinin müəyyən etdiyi siyahı müəyyənləşdirir.</p>
 <p class="calc-next">Məzuniyyət, xəstəlik vərəqəsi və xitam hesablaşmalarını bizə həvalə edə bilərsiniz. <a href="xidmetler.html#emekhaqqi">Əməkhaqqı və kadr uçotu xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-faiz" class="calc" hidden="" id="p-faiz" role="tabpanel">
+</div><div aria-labelledby="tab-faiz" class="calc" hidden="" id="p-faiz" role="tabpanel">
 <form id="f-faiz" novalidate="">
 <label class="fld" for="faiz-sum">Vaxtında ödənilməmiş məbləğ (vergi və ya sosial sığorta haqqı), ₼
           <input autocomplete="off" id="faiz-sum" inputmode="decimal" type="text" value="1000"/>
@@ -253,8 +243,7 @@
 <p class="tq-note" id="faiz-why"></p>
 <p class="calc-next">Faizdən əlavə maliyyə sanksiyaları da tətbiq oluna bilər. Borcun və faizlərin dəqiq üzləşdirilməsi üçün bizə yazın. <a href="xidmetler.html#kameral">Vergi orqanı ilə yazışmalar xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-ezam" class="calc" hidden="" id="p-ezam" role="tabpanel">
+</div><div aria-labelledby="tab-ezam" class="calc" hidden="" id="p-ezam" role="tabpanel">
 <form id="f-ezam" novalidate="">
 <div aria-label="Ezamiyyə növü" class="seg" role="radiogroup">
 <label><input checked="" name="ezam-mode" type="radio" value="dax"/><span>Ölkə daxilində</span></label>
@@ -305,8 +294,7 @@
 <p class="tq-note" id="ezam-why"></p>
 <p class="calc-next">Yol xərcləri (bilet və s.) normaya daxil deyil, sənədlər əsasında ayrıca nəzərə alınır. Normadan artıq xərclərin vergi nəticələrini mütəxəssislə dəqiqləşdirin. <a href="xidmetler.html#muhasibat">Mühasibat və vergi uçotu xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-menfeet" class="calc" hidden="" id="p-menfeet" role="tabpanel">
+</div><div aria-labelledby="tab-menfeet" class="calc" hidden="" id="p-menfeet" role="tabpanel">
 <form id="f-menfeet" novalidate="">
 <div aria-label="Vergi ödəyicisinin növü" class="seg" role="radiogroup">
 <label><input checked="" name="mf-mode" type="radio" value="hs"/><span>Hüquqi şəxs (mənfəət vergisi)</span></label>
@@ -330,8 +318,7 @@
 <p class="calc-next" id="mf-next">Xalis mənfəəti təsisçilərə dividend kimi paylamaq istəyirsinizsə, <button class="linkbtn" id="mf-to-div" type="button">dividend kalkulyatorunda hesablayın →</button></p>
 <p class="calc-next">Güzəştlər, azadolmalar, əvvəlki illərin zərərinin keçirilməsi və cari ödəmələr nəzərə alınmayıb. İllik bəyannaməni biz hazırlaya bilərik. <a href="xidmetler.html#beyannameler">Bəyannamələr və hesabatlar xidməti →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-div" class="calc" hidden="" id="p-div" role="tabpanel">
+</div><div aria-labelledby="tab-div" class="calc" hidden="" id="p-div" role="tabpanel">
 <form id="f-div" novalidate="">
 <label class="fld" for="div-amount">Paylanan dividend (vergidən əvvəl), ₼
           <input autocomplete="off" id="div-amount" inputmode="decimal" type="text" value="10000"/>
@@ -347,8 +334,7 @@
 </div>
 <p class="calc-next">Dividend xalis mənfəətdən paylanır və təsisçilərin qərarı ilə rəsmiləşdirilir. Ödəmə mənbəyində vergi üzrə bəyannamə rüblük təqdim olunur. <a href="xidmetler.html#beyannameler">Bəyannamə və ödənişləri bizə həvalə edin →</a></p>
 </div>
-</div>
-<div aria-labelledby="tab-xeste" class="calc" hidden="" id="p-xeste" role="tabpanel">
+</div><div aria-labelledby="tab-xeste" class="calc" hidden="" id="p-xeste" role="tabpanel">
 <form id="f-xeste" novalidate="">
 <label class="fld" for="xs-start">Xəstəliyin başladığı gün
           <input id="xs-start" type="date" value=""/>
@@ -390,7 +376,18 @@
 <p class="tq-note" id="xs-why"></p>
 <p class="calc-next">Müavinət stajdan asılı olmayaraq qazancın 100%-i həcmində, həftə sonu və bayram günləri daxil təqvim günləri üzrə ödənilir. Müavinətdən gəlir vergisi tutulur, bu hesablamaya daxil edilməyib. <a href="xidmetler.html#emekhaqqi">Əməkhaqqı və kadr uçotu xidməti →</a></p>
 </div>
+</div></div>
 </div>
+
+
+
+
+
+
+
+
+
+
 <div class="tq-note">
 <p><strong>Qeyd:</strong> Nəticələr məlumat xarakterlidir və Vergi Məcəlləsi, “Sosial sığorta haqqında”, “İşsizlikdən sığorta haqqında” və “Tibbi sığorta haqqında” qanunlarda müəyyən edilmiş ümumi dərəcələr əsasında hesablanır. Güzəştlər, neft-qaz və dövlət sektoru, qeyri-rezidentlər və digər xüsusi hallar nəzərə alınmır. Dəqiq hesablama üçün mütəxəssisimizlə əlaqə saxlayın.</p>
 </div>

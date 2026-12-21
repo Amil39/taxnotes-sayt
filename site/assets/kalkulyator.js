@@ -13,27 +13,35 @@
     return s.join(',') + ' ₼';
   }
 
-  // ---------- Tabs ----------
-  var tabs = document.querySelectorAll('[role="tab"]');
-  function selectTab(t) {
+  // ---------- Kalkulyator seçimi (qruplaşdırılmış siyahı + telefonda açılan menyu) ----------
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  var pick = $('calc-select');
+  function selectTab(t, focusPanel) {
     tabs.forEach(function (x) {
       var on = x === t;
       x.setAttribute('aria-selected', on ? 'true' : 'false');
       x.tabIndex = on ? 0 : -1;
       $(x.getAttribute('aria-controls')).hidden = !on;
     });
-    if (history.replaceState) history.replaceState(null, '', '#' + t.id.replace('tab-', ''));
-    var bar = t.parentNode;
-    if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, t.offsetLeft - bar.offsetLeft - 16);
+    var key = t.id.replace('tab-', '');
+    if (pick && pick.value !== key) pick.value = key;
+    if (history.replaceState) history.replaceState(null, '', '#' + key);
+    if (focusPanel) {
+      var panel = $(t.getAttribute('aria-controls'));
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - 90;
+      if (window.innerWidth < 861 && Math.abs(window.pageYOffset - top) > 40) window.scrollTo({ top: top, behavior: 'smooth' });
+    }
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { selectTab(t); });
     t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
       if (!d) return;
+      e.preventDefault();
       var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); selectTab(n);
     });
   });
+  if (pick) pick.addEventListener('change', function () { var t = $('tab-' + pick.value); if (t) selectTab(t, true); });
   var hash = location.hash.replace('#', '');
   if (hash && $('tab-' + hash)) selectTab($('tab-' + hash));
 
