@@ -24,8 +24,10 @@
 
 
 
+
 <link href="https://taxnotes.az/elaqe.html" hreflang="az" rel="alternate"/>
 <link href="https://taxnotes.az/en/elaqe.html" hreflang="en" rel="alternate"/>
+<link href="https://taxnotes.az/ru/elaqe.html" hreflang="ru" rel="alternate"/>
 <link href="https://taxnotes.az/elaqe.html" hreflang="x-default" rel="alternate"/>
 <link href="https://taxnotes.az/en/elaqe.html" rel="canonical"/>
 <meta content="https://taxnotes.az/en/elaqe.html" property="og:url"/>
@@ -80,7 +82,7 @@
 <a aria-label="Message us on WhatsApp" class="icon-btn" href="https://wa.me/994993038060" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"></path></svg></a>
 <a aria-label="Instagram: @taxnotes.az" class="icon-btn" href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg></a>
 <a class="btn btn-primary hdr-cta" href="elaqe.html">Book a free consultation</a>
-<div aria-label="Language" class="lang" role="group"><a href="../elaqe.html" hreflang="az" lang="az">AZ</a><a aria-current="true" href="elaqe.html" lang="en">EN</a></div>
+<div aria-label="Language" class="lang" role="group"><a href="../elaqe.html" hreflang="az" lang="az">AZ</a><a aria-current="true" href="elaqe.html" lang="en">EN</a><a href="../ru/elaqe.html" hreflang="ru" lang="ru">RU</a></div>
 <button aria-controls="mobil-menyu" aria-expanded="false" aria-label="Open menu" class="icon-btn menu-btn" id="menu-btn" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
 </div>
 </div>
@@ -119,7 +121,9 @@
 <a class="btn btn-ig" href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg> Follow us on Instagram</a>
 </div>
 </div>
-<form aria-labelledby="el-t" id="muraciet" novalidate="">
+<form aria-labelledby="el-t" data-netlify="true" id="muraciet" method="POST" name="elaqe" netlify-honeypot="bot-field" novalidate="">
+<input name="form-name" type="hidden" value="elaqe"/>
+<p class="hp" hidden=""><label>Leave this empty: <input name="bot-field"/></label></p>
 <label class="fld" for="f-ad">Full name
           <input aria-describedby="err-ad" autocomplete="name" id="f-ad" maxlength="80" name="name" required="" type="text"/>
 </label>
@@ -144,9 +148,15 @@
 <label class="fld" for="f-qeyd">Short message <span class="opt">(optional, up to 500 characters)</span>
 <textarea id="f-qeyd" maxlength="500" name="message" rows="4"></textarea>
 </label>
-<button class="btn btn-primary" type="submit">Continue on WhatsApp</button>
-<p class="hint">WhatsApp will open. To complete your enquiry, press <strong>Send</strong> there.</p>
+<div class="btns form-btns">
+<button class="btn btn-primary" data-kanal="wa" type="submit">Continue on WhatsApp</button>
+<button class="btn btn-outline" data-kanal="sayt" type="submit">Send via the website</button>
+</div>
+<p class="hint">If you choose WhatsApp, the message opens ready to go; press <strong>Send</strong> there. If you choose “Send via the website”, your enquiry comes straight to us and we will contact you.</p>
+<p class="hint">Your details are used only to reply to your enquiry. <a href="mexfilik.html">Privacy policy</a></p>
 <p class="status" hidden="" id="status" role="status">We are opening WhatsApp. If it did not open, <a href="https://wa.me/994993038060" id="wa-fallback" rel="noopener noreferrer" target="_blank">use this link</a> or <a href="tel:+994993038060">call us</a>.</p>
+<p class="status" hidden="" id="status-ok" role="status">Thank you! Your enquiry has been received. We will get back to you on working days.</p>
+<p class="status err-box" hidden="" id="status-err" role="alert">Your enquiry was not sent. Please message us on WhatsApp or <a href="tel:+994993038060">call us</a>.</p>
 </form>
 </div>
 <div class="map">
@@ -162,10 +172,13 @@
 </section>
 </main>
 <footer class="site-footer">
-<div class="wrap">
-<div class="left"><img alt="" height="32" src="../assets/logo.png" width="79"/>© <span id="il">2026</span> TaxNotes.az LLC. All rights reserved.</div>
-<span class="foot-right"><a class="foot-ig" href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg><span>@taxnotes.az</span></a><span>Sumgayit · Serving all regions of Azerbaijan</span></span>
+<div class="wrap foot-grid">
+<div class="foot-brand"><img alt="TaxNotes.az" height="32" src="../assets/logo.png" width="79"/><p>Tax · Accounting · Law<br/>Sumgayit · Serving all regions of Azerbaijan</p><p><a href="tel:+994993038060">+994 99 303 80 60</a><br/><a href="https://wa.me/994993038060" rel="noopener noreferrer" target="_blank">WhatsApp</a> · <a href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank">Instagram</a></p></div>
+<nav aria-label="Services" class="foot-col"><p class="foot-h">Services</p><a href="xidmetler.html">All services</a><a href="checkup.html">Tax Check-Up</a><a href="paketler.html">Service packages</a></nav>
+<nav aria-label="Tools" class="foot-col"><p class="foot-h">Tools</p><a href="../kalkulyator.html" hreflang="az">Calculators (in Azerbaijani)</a><a href="vergi-teqvimi.html">Tax calendar</a><a href="lugat.html">Tax glossary</a><a href="kecidler.html">Useful links</a></nav>
+<nav aria-label="Company" class="foot-col"><p class="foot-h">Company</p><a href="haqqimizda.html">About us</a><a href="suallar.html">FAQ</a><a href="elaqe.html">Contact</a><a href="mexfilik.html">Privacy policy</a></nav>
 </div>
+<div class="wrap foot-bottom">© <span id="il">2026</span> TaxNotes.az LLC. All rights reserved.</div>
 </footer>
 <script src="../assets/main.js"></script>
 </body>

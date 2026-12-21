@@ -1,13 +1,14 @@
 # TaxNotes.az sayt deposu — xəbər agentinin qaydaları
 
-Bu depo taxnotes.az saytıdır (GitHub: Amil39/taxnotes-sayt, gizli). `site/` qovluğu saytın özüdür; Netlify `main` budağına edilən hər push-dan sonra onu avtomatik yayımlayır (hər yayım təxminən 15 Netlify krediti aparır, ona görə gündə bir push kifayətdir). Sahibi: Amil Behbudov, TaxNotes.az MMC-nin vergi mütəxəssisi. Bütün yazışma Azərbaycan dilindədir.
+Bu depo taxnotes.az saytıdır (GitHub: Amil39/taxnotes-sayt, açıq depo — gizli məlumat yazma). `site/` qovluğu saytın özüdür; Netlify `main` budağına edilən hər push-dan sonra onu avtomatik yayımlayır (hər yayım təxminən 15 Netlify krediti aparır, ona görə gündə bir push kifayətdir). Sahibi: Amil Behbudov, TaxNotes.az MMC-nin vergi mütəxəssisi. Bütün yazışma Azərbaycan dilindədir.
 
 ## Qovluqlar
 - `site/xeberler/xeberler.json` — saytda dərc olunmuş xəbərlər (yeganə mənbə). Səhifələri əl ilə yazma.
 - `tools/xeber_gen.py` — JSON-dan xəbər səhifələrini, RSS-i və sitemap-i yaradır: `python3 tools/xeber_gen.py`.
 - `drafts/YYYY-MM-DD.json` — həmin günün təsdiq gözləyən qaralamaları.
 - `site/assets/xeber/*.svg|png` — kateqoriya illüstrasiyaları (az, vergi, dunya, dunya-vergi).
-- `tools/make_en.py` — ingilis səhifələrini yaradır; xəbərlərə aid deyil, toxunma.
+- `tools/make_lang.py` — AZ səhifələrdən ingilis (`site/en/`) və rus (`site/ru/`) versiyalarını, sayt xəritəsini yaradır (lüğətlər: `tools/i18n_en.py`, `tools/i18n_ru.py`). Xəbərlərə aid deyil, toxunma. Xəbər bölməsi yalnız azərbaycancadır.
+- `tools/xeber_gen.py` ana səhifədəki "Son xəbərlər" blokunu da yeniləyir.
 
 ## Gündəlik iş (iş günləri, 08:45 Bakı vaxtı)
 

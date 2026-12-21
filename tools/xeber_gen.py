@@ -36,7 +36,7 @@ def chrome():
     # dil düyməsi: EN → ingilis ana səhifəsi, AZ → bu bölmə
     for a in soup.header.select('.lang a'):
         if a.get('lang') == 'az': a['href'] = './'
-        else: a['href'] = '../en/'
+        else: a['href'] = '../' + a.get('lang', 'en') + '/'
     for a in soup.header.find_all('a', href='../xeberler/'):
         a['aria-current'] = 'page'
     return ''.join(str(x) + '\n' for x in head_bits), str(parts[0]), str(parts[1]), str(parts[2])
@@ -152,7 +152,7 @@ def article(n, rel):
 <p class="hp" hidden><label>Bunu doldurmayın: <input name="bot-field"/></label></p>
 <label class="fld">Adınız <input name="ad" required maxlength="60" autocomplete="name"/></label>
 <label class="fld">Şərhiniz <textarea name="serh" required maxlength="1000" rows="4"></textarea></label>
-<p class="xb-note">Şərhlər moderasiyadan sonra dərc olunur. Telefon nömrəsi və ya şəxsi məlumat yazmayın.</p>
+<p class="xb-note">Şərhlər moderasiyadan sonra dərc olunur. Telefon nömrəsi və ya şəxsi məlumat yazmayın. <a href="../mexfilik.html">Məxfilik siyasəti</a></p>
 <button class="btn btn-primary" type="submit">Şərhi göndərin</button>
 <p class="xb-status" role="status" hidden></p>
 </form>
@@ -216,6 +216,33 @@ def sitemap(news):
     open(p, 'w', encoding='utf-8').write(s)
 
 
+def home_block(news, n=3):
+    """Ana səhifə üçün son xəbərlər bloku (index.html-də XEBER markerləri arasına)."""
+    cards = ''
+    for x in news[:n]:
+        src = img_src(x)
+        if src.startswith('../'):
+            src = src[3:]
+        fb = f"this.onerror=null;this.src='assets/xeber/{x['kateqoriya']}.svg'"
+        cards += (f'<a class="xb-card" href="xeberler/{x["slug"]}.html">'
+                  f'<img src="{E(src)}" alt="" width="600" height="315" loading="lazy" onerror="{fb}"/>'
+                  f'<span class="xb-meta"><span class="xb-kat">{KAT[x["kateqoriya"]]}</span><time datetime="{x["tarix"]}">{tarix(x["tarix"])}</time></span>'
+                  f'<h3>{E(x["basliq"])}</h3><p>{E(x["qisa"])}</p></a>')
+    return ('<!--XEBER-START-->\n<section aria-labelledby="xb-t" class="sec">\n<div class="wrap">\n'
+            '<div class="tq-bar"><div class="head"><p class="kick">İqtisadi xəbərlər</p><h2 class="h2" id="xb-t">Son xəbərlər</h2></div>'
+            '<a class="btn btn-outline" href="xeberler/">Bütün xəbərlər</a></div>\n'
+            f'<div class="xb-grid xb-home">{cards}</div>\n</div>\n</section>\n<!--XEBER-END-->')
+
+
+def update_home(news):
+    p = os.path.join(ROOT, 'index.html')
+    s = open(p, encoding='utf-8').read()
+    if '<!--XEBER-START-->' in s:
+        a = s.index('<!--XEBER-START-->'); b = s.index('<!--XEBER-END-->') + len('<!--XEBER-END-->')
+        s = s[:a] + home_block(news) + s[b:]
+        open(p, 'w', encoding='utf-8').write(s)
+
+
 if __name__ == '__main__':
     CH = chrome()
     d = os.path.join(ROOT, 'xeberler')
@@ -232,4 +259,5 @@ if __name__ == '__main__':
     open(os.path.join(d, 'tesekkur.html'), 'w', encoding='utf-8').write(thanks())
     open(os.path.join(d, 'rss.xml'), 'w', encoding='utf-8').write(rss(news))
     sitemap(news)
+    update_home(news)
     print('xəbərlər:', len(news))

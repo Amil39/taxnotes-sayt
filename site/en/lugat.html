@@ -24,8 +24,10 @@
 
 
 
+
 <link href="https://taxnotes.az/lugat.html" hreflang="az" rel="alternate"/>
 <link href="https://taxnotes.az/en/lugat.html" hreflang="en" rel="alternate"/>
+<link href="https://taxnotes.az/ru/lugat.html" hreflang="ru" rel="alternate"/>
 <link href="https://taxnotes.az/lugat.html" hreflang="x-default" rel="alternate"/>
 <link href="https://taxnotes.az/en/lugat.html" rel="canonical"/>
 <meta content="https://taxnotes.az/en/lugat.html" property="og:url"/>
@@ -221,7 +223,7 @@
 <a aria-label="Message us on WhatsApp" class="icon-btn" href="https://wa.me/994993038060" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z"></path></svg></a>
 <a aria-label="Instagram: @taxnotes.az" class="icon-btn" href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg></a>
 <a class="btn btn-primary hdr-cta" href="elaqe.html">Book a free consultation</a>
-<div aria-label="Language" class="lang" role="group"><a href="../lugat.html" hreflang="az" lang="az">AZ</a><a aria-current="true" href="lugat.html" lang="en">EN</a></div>
+<div aria-label="Language" class="lang" role="group"><a href="../lugat.html" hreflang="az" lang="az">AZ</a><a aria-current="true" href="lugat.html" lang="en">EN</a><a href="../ru/lugat.html" hreflang="ru" lang="ru">RU</a></div>
 <button aria-controls="mobil-menyu" aria-expanded="false" aria-label="Open menu" class="icon-btn menu-btn" id="menu-btn" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
 </div>
 </div>
@@ -282,10 +284,18 @@
 <script>
 (function () {
   var q = document.getElementById('lg-q'), items = [].slice.call(document.querySelectorAll('#lg-list .term')), none = document.getElementById('lg-none');
-  function norm(s) { return s.toLocaleLowerCase('az'); }
+  // Azərbaycan hərfləri olmadan yazılanı da tanı: "edv" = "ƏDV"
+  var MAP = { 'ə': 'e', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ü': 'u', 'ş': 's', 'ç': 'c', 'ğ': 'g' };
+  function norm(s) { return s.toLocaleLowerCase('az').replace(/i̇|[əıöüşçğ]/g, function (c) { return MAP[c]; }); }
+  var list = items.length ? items[0].parentNode : null, order = items.slice();
   q.addEventListener('input', function () {
-    var v = norm(q.value.trim()), n = 0;
-    items.forEach(function (it) { var ok = !v || norm(it.textContent).indexOf(v) !== -1; it.hidden = !ok; if (ok) n++; });
+    var v = norm(q.value.trim()), n = 0, top = [], rest = [];
+    order.forEach(function (it) {
+      var title = norm(it.querySelector('dt').textContent), ok = !v || norm(it.textContent).indexOf(v) !== -1;
+      it.hidden = !ok; if (ok) n++;
+      (v && title.indexOf(v) !== -1 ? top : rest).push(it);
+    });
+    top.concat(rest).forEach(function (it) { list.appendChild(it); });
     none.hidden = n > 0;
   });
 })();
@@ -301,10 +311,13 @@
 </section>
 </main>
 <footer class="site-footer">
-<div class="wrap">
-<div class="left"><img alt="" height="32" src="../assets/logo.png" width="79"/>© <span id="il">2026</span> TaxNotes.az LLC. All rights reserved.</div>
-<span class="foot-right"><a class="foot-ig" href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg><span>@taxnotes.az</span></a><span>Sumgayit · Serving all regions of Azerbaijan</span></span>
+<div class="wrap foot-grid">
+<div class="foot-brand"><img alt="TaxNotes.az" height="32" src="../assets/logo.png" width="79"/><p>Tax · Accounting · Law<br/>Sumgayit · Serving all regions of Azerbaijan</p><p><a href="tel:+994993038060">+994 99 303 80 60</a><br/><a href="https://wa.me/994993038060" rel="noopener noreferrer" target="_blank">WhatsApp</a> · <a href="https://www.instagram.com/taxnotes.az/" rel="noopener noreferrer" target="_blank">Instagram</a></p></div>
+<nav aria-label="Services" class="foot-col"><p class="foot-h">Services</p><a href="xidmetler.html">All services</a><a href="checkup.html">Tax Check-Up</a><a href="paketler.html">Service packages</a></nav>
+<nav aria-label="Tools" class="foot-col"><p class="foot-h">Tools</p><a href="../kalkulyator.html" hreflang="az">Calculators (in Azerbaijani)</a><a href="vergi-teqvimi.html">Tax calendar</a><a href="lugat.html">Tax glossary</a><a href="kecidler.html">Useful links</a></nav>
+<nav aria-label="Company" class="foot-col"><p class="foot-h">Company</p><a href="haqqimizda.html">About us</a><a href="suallar.html">FAQ</a><a href="elaqe.html">Contact</a><a href="mexfilik.html">Privacy policy</a></nav>
 </div>
+<div class="wrap foot-bottom">© <span id="il">2026</span> TaxNotes.az LLC. All rights reserved.</div>
 </footer>
 <script src="../assets/main.js"></script>
 </body>

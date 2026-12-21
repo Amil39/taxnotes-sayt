@@ -1,26 +1,38 @@
-"""AZ səhifələrdən /en/ ingilis versiyalarını yaradır və AZ səhifələrdə dil keçidlərini yeniləyir."""
+"""AZ səhifələrdən /en/ və /ru/ versiyalarını yaradır və AZ səhifələrdə dil keçidlərini yeniləyir.
+İstifadə: python3 tools/make_lang.py"""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from bs4 import BeautifulSoup, NavigableString, Comment
-from i18n_en import T
+from i18n_en import T as T_EN
+from i18n_ru import T as T_RU
 
 import pathlib
 ROOT = str(pathlib.Path(__file__).resolve().parent.parent / 'site')
 BASE = 'https://taxnotes.az/'
 PAGES = ['index.html', 'xidmetler.html', 'checkup.html', 'paketler.html', 'haqqimizda.html',
-         'suallar.html', 'elaqe.html', 'vergi-teqvimi.html', 'lugat.html', 'kecidler.html']
+         'suallar.html', 'elaqe.html', 'vergi-teqvimi.html', 'lugat.html', 'kecidler.html', 'mexfilik.html']
+LANGS = ['en', 'ru']
+NAMES = {'en': 'EN', 'ru': 'RU'}
+LOCALE = {'en': 'en_US', 'ru': 'ru_RU'}
+LABEL = {'az': 'Dil seçimi', 'en': 'Language', 'ru': 'Язык'}
 EXTRA = {"Ana səhifə": "Home", "TaxNotes.az MMC": "TaxNotes.az LLC",
          "Mühasibat və vergi uçotu, bəyannamələr, vergi mübahisələri, Vergi Check-Up və hüquqi xidmətlər.":
          "Bookkeeping and tax accounting, tax returns, tax disputes, Tax Check-Up and legal services.",
          "5-ci məhəllə, ev 19/10, Azərbaycan prospekti, m.2": "Azerbaijan Avenue, block 5, building 19/10, apt. 2",
          "Sumqayıt": "Sumgayit"}
-TT = dict(T); TT.update(EXTRA)
+EXTRA_RU = {"Ana səhifə": "Главная", "TaxNotes.az MMC": "ООО TaxNotes.az",
+         "Mühasibat və vergi uçotu, bəyannamələr, vergi mübahisələri, Vergi Check-Up və hüquqi xidmətlər.":
+         "Бухгалтерский и налоговый учёт, декларации, налоговые споры, Tax Check-Up и юридические услуги.",
+         "5-ci məhəllə, ev 19/10, Azərbaycan prospekti, m.2": "проспект Азербайджан, 5-й квартал, д. 19/10, кв. 2",
+         "Sumqayıt": "Сумгайыт"}
+DICTS = {'en': dict(T_EN, **EXTRA), 'ru': dict(T_RU, **EXTRA_RU)}
+TT = DICTS['en']
 AZCH = re.compile('[əğıüöşçƏĞİÜÖŞÇ]')
 missing = set()
 
 
 def az_url(p):  return BASE if p == 'index.html' else BASE + p
-def en_url(p):  return BASE + 'en/' if p == 'index.html' else BASE + 'en/' + p
+def l_url(p, L):  return BASE + L + '/' if p == 'index.html' else BASE + L + '/' + p
 
 
 def tr(s):
@@ -32,7 +44,7 @@ def tr(s):
         lead = '' if out[:1] in '.,;:' else s[:len(s) - len(s.lstrip())]
         return lead + out + s[len(s.rstrip()):]
     if AZCH.search(st):
-        missing.add(st)
+        missing.add((CUR, st))
     return s
 
 
@@ -44,47 +56,56 @@ def tr_json(o, page):
     if isinstance(o, str):
         if o.startswith(BASE):
             rest = o[len(BASE):]
-            if rest == '' : return BASE + 'en/'
-            if rest in PAGES: return BASE + 'en/' + rest
+            if rest == '' : return BASE + CUR + '/'
+            if rest in PAGES: return BASE + CUR + '/' + rest
             return o
         return TT.get(o, o) if o not in ('AZ',) else o
     return o
 
 
-def lang_switch(soup, page, en):
+def lang_switch(soup, page, cur):
+    """cur = 'az' | 'en' | 'ru'. Hər səhifədə AZ | EN | RU düymələri."""
     for box in soup.select('.lang'):
-        box['aria-label'] = 'Language' if en else 'Dil seçimi'
-        a_az, a_en = box.find_all('a')[:2]
-        if en:
-            a_az['href'] = '../' if page == 'index.html' else '../' + page
-            a_en['href'] = page if page != 'index.html' else './'
-            a_az.attrs.pop('aria-current', None); a_az['hreflang'] = 'az'
-            a_en['aria-current'] = 'true'; a_en.attrs.pop('hreflang', None)
-        else:
-            a_en['href'] = 'en/' if page in ('index.html', 'kalkulyator.html') else 'en/' + page
-            a_az['href'] = page
-            a_az['aria-current'] = 'true'; a_en['hreflang'] = 'en'
+        box['aria-label'] = LABEL[cur]
+        box.clear()
+        for L in ['az'] + LANGS:
+            if cur == 'az':
+                href = page if L == 'az' else (L + '/' if page in ('index.html', 'kalkulyator.html') else L + '/' + page)
+            else:
+                up = '../' if page == 'index.html' else '../' + page
+                href = up if L == 'az' else (('./' if page == 'index.html' else page) if L == cur else ('../' + L + '/' + ('' if page == 'index.html' else page)))
+            a = soup.new_tag('a', href=href, lang=L)
+            a.string = L.upper()
+            if L == cur: a['aria-current'] = 'true'
+            else: a['hreflang'] = L
+            box.append(a)
 
 
-def set_alternates(soup, page, en):
+def set_alternates(soup, page, cur):
     head = soup.head
     for l in head.find_all('link', rel='alternate'):
-        l.decompose()
+        if l.get('type') != 'application/rss+xml': l.decompose()
     canon = head.find('link', rel='canonical')
-    for hl, href in (('az', az_url(page)), ('en', en_url(page)), ('x-default', az_url(page))):
+    alts = [('az', az_url(page))] + [(L, l_url(page, L)) for L in LANGS] + [('x-default', az_url(page))]
+    for hl, href in alts:
         tag = soup.new_tag('link', rel='alternate', hreflang=hl, href=href)
         canon.insert_before(tag); canon.insert_before('\n')
-    canon['href'] = en_url(page) if en else az_url(page)
+    canon['href'] = az_url(page) if cur == 'az' else l_url(page, cur)
     og = head.find('meta', property='og:url')
     if og: og['content'] = canon['href']
 
 
-def build_en(page):
+def build_lang(page, L):
+    global TT, CUR
+    TT, CUR = DICTS[L], L
     html = open(os.path.join(ROOT, page), encoding='utf-8').read()
     soup = BeautifulSoup(html, 'html.parser')
-    soup.html['lang'] = 'en'
+    soup.html['lang'] = L
     for a in soup.find_all('a', href='xeberler/'):
         a.decompose()  # xəbərlər bölməsi yalnız azərbaycanca
+    for c in soup.find_all(string=lambda t: isinstance(t, Comment) and 'XEBER-START' in t):
+        sec = c.find_next('section')
+        if sec and 'xb-t' in str(sec.get('aria-labelledby', '')): sec.decompose()
     # mətn düyünləri
     for node in list(soup.find_all(string=True)):
         if isinstance(node, Comment) or node.parent.name in ('script', 'style'):
@@ -101,7 +122,7 @@ def build_en(page):
         if el.name == 'option' and el.has_attr('value'):
             el['value'] = tr(el['value'])
     og = soup.find('meta', property='og:locale')
-    if og: og['content'] = 'en_US'
+    if og: og['content'] = LOCALE[L]
     # yollar
     for el in soup.find_all(['a', 'link', 'img', 'script', 'source']):
         for at in ('href', 'src'):
@@ -117,22 +138,22 @@ def build_en(page):
     for s in soup.find_all('script', type='application/ld+json'):
         data = json.loads(s.string)
         s.string = '\n' + json.dumps(tr_json(data, page), ensure_ascii=False, indent=2) + '\n'
-    set_alternates(soup, page, True)
-    lang_switch(soup, page, True)
-    os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True)
+    set_alternates(soup, page, L)
+    lang_switch(soup, page, L)
+    os.makedirs(os.path.join(ROOT, L), exist_ok=True)
     out = str(soup)
     if not out.lower().startswith('<!doctype'): out = '<!doctype html>\n' + out
-    open(os.path.join(ROOT, 'en', page), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, L, page), 'w', encoding='utf-8').write(out)
 
 
 def fix_az(page):
     p = os.path.join(ROOT, page)
     soup = BeautifulSoup(open(p, encoding='utf-8').read(), 'html.parser')
     if page != 'kalkulyator.html':
-        set_alternates(soup, page, False)
+        set_alternates(soup, page, 'az')
     else:
         for l in soup.head.find_all('link', rel='alternate'): l.decompose()
-    lang_switch(soup, page, False)
+    lang_switch(soup, page, 'az')
     for a in soup.find_all('a', href='en.html'):
         a['href'] = 'en/'
     out = str(soup)
@@ -140,9 +161,33 @@ def fix_az(page):
     open(p, 'w', encoding='utf-8').write(out)
 
 
-for pg in PAGES:
-    build_en(pg)
+CUR = 'en'
+for L in LANGS:
+    for pg in PAGES:
+        build_lang(pg, L)
 for pg in PAGES + ['kalkulyator.html']:
     fix_az(pg)
 print('missing:', len(missing))
-for m in sorted(missing): print(' -', m[:160])
+import json as _j
+_j.dump(sorted(missing), open('/tmp/missing.json', 'w'), ensure_ascii=False, indent=0)
+for m in sorted(missing): print(' -', m[0], m[1][:150])
+
+
+# Sayt xəritəsi: AZ/EN/RU səhifələr (xəbərləri xeber_gen.py əlavə edir)
+def write_sitemap():
+    import datetime, subprocess
+    today = datetime.date.today().isoformat()
+    rows = []
+    for pg in PAGES:
+        alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>'
+                       for h, u in [('az', az_url(pg))] + [(L, l_url(pg, L)) for L in LANGS])
+        for u in [az_url(pg)] + [l_url(pg, L) for L in LANGS]:
+            rows.append(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod>{alts}\n  </url>')
+    rows.append(f'  <url><loc>{BASE}kalkulyator.html</loc><lastmod>{today}</lastmod></url>')
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + '\n'.join(rows) + '\n</urlset>\n')
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'xeber_gen.py')], check=True)
+
+
+write_sitemap()

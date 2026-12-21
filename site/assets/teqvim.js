@@ -3,7 +3,16 @@
 // Qayda: son gün qeyri-iş gününə düşərsə, növbəti iş günü son gün sayılır.
 (function () {
   'use strict';
-  var EN = document.documentElement.lang === 'en';
+  var EN = document.documentElement.lang === 'en', RU = document.documentElement.lang === 'ru';
+  function T3(az, en, ru) { return EN ? en : (RU ? ru : az); }
+  // İl üçün düzgün şəkilçi: 2026-cı, 2025-ci, 2024-cü, 2029-cu, 2030-cu
+  function yil(n) {
+    var s = String(n), d = n % 10, t = Math.floor(n / 10) % 10, h = Math.floor(n / 100) % 10;
+    var w = d ? ['', 'ci', 'ci', 'cü', 'cü', 'ci', 'cı', 'ci', 'ci', 'cu'][d]
+      : t ? ['', 'cu', 'ci', 'cu', 'cı', 'ci', 'cı', 'ci', 'ci', 'cı'][t]
+      : h ? 'cü' : 'ci';
+    return s + '-' + w;
+  }
 
   var MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
   var MONTHS_CAP = MONTHS.map(function (m) { return m.charAt(0).toUpperCase() + m.slice(1); });
@@ -14,6 +23,13 @@
     MONTHS_CAP = MONTHS.slice();
     WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     Q_NAMES = ['Q4', 'Q1', 'Q2', 'Q3'];
+  }
+  var RU_MON_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  if (RU) {
+    MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    MONTHS_CAP = RU_MON_NOM.map(function (m) { return m.charAt(0).toUpperCase() + m.slice(1); });
+    WEEKDAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+    Q_NAMES = ['IV квартал', 'I квартал', 'II квартал', 'III квартал'];
   }
 
   // Kateqoriyalar (filtr)
@@ -28,6 +44,8 @@
   };
   if (EN) TAGS = { edv: 'VAT payer', sade: 'Simplified tax', menfeet: 'Profit tax (company)', fs: 'Sole proprietor (income tax)',
     isegoturen: 'Employer', emlak: 'Property / land', xususi: 'Special activities' };
+  if (RU) TAGS = { edv: 'Плательщик НДС', sade: 'Упрощённый налог', menfeet: 'Налог на прибыль (юрлицо)', fs: 'ИП (подоходный налог)',
+    isegoturen: 'Работодатель', emlak: 'Имущество / земля', xususi: 'Особые виды деятельности' };
 
   // Sabit tarixli qeyri-iş günləri (ay 1-12, gün). Dini bayramlar hər il ayrıca elan olunur.
   var HOLIDAYS = [[1, 1], [1, 2], [1, 20], [3, 8], [3, 20], [3, 21], [3, 22], [3, 23], [3, 24], [5, 9], [5, 28], [6, 15], [6, 26], [11, 8], [11, 9], [12, 31]];
@@ -62,23 +80,24 @@
       text: function (m, y) { return qLabel(m, y) + ' üzrə icarə, xidmət və digər ödəmələrdən tutulan verginin ödənişi və bəyannaməsi (belə ödəmələr olduqda).'; } },
     // Əmlak vergisi cari ödəmələri — hər rübün 2-ci ayının 15-i
     { day: 15, months: [1, 4, 7, 10], tags: ['emlak'], title: 'Əmlak vergisi üzrə cari ödəmə',
-      text: function (m, y) { return y + '-ci il ' + ['I', 'II', 'III', 'IV'][Math.floor(m / 3)] + ' rüb üzrə müəssisələrin əmlak vergisi cari ödəməsi (əvvəlki il vergisinin 20%-i).'; } },
+      text: function (m, y) { return yil(y) + ' il ' + ['I', 'II', 'III', 'IV'][Math.floor(m / 3)] + ' rüb üzrə müəssisələrin əmlak vergisi cari ödəməsi (əvvəlki il vergisinin 20%-i).'; } },
     // İllik
     { day: 31, months: [0], tags: ['emlak'], title: 'Torpaq vergisi bəyannaməsi',
-      text: function (m, y) { return (y - 1) + '-ci il üzrə müəssisələrin torpaq vergisi bəyannaməsi.'; } },
+      text: function (m, y) { return yil(y - 1) + ' il üzrə müəssisələrin torpaq vergisi bəyannaməsi.'; } },
     { day: 31, months: [2], tags: ['menfeet'], title: 'Mənfəət vergisinin illik bəyannaməsi',
-      text: function (m, y) { return (y - 1) + '-ci il üzrə bəyannamə və yekun ödəniş.'; } },
+      text: function (m, y) { return yil(y - 1) + ' il üzrə bəyannamə və yekun ödəniş.'; } },
     { day: 31, months: [2], tags: ['fs'], title: 'Gəlir vergisinin illik bəyannaməsi',
-      text: function (m, y) { return (y - 1) + '-ci il üzrə fərdi sahibkarların bəyannaməsi və yekun ödəniş.'; } },
+      text: function (m, y) { return yil(y - 1) + ' il üzrə fərdi sahibkarların bəyannaməsi və yekun ödəniş.'; } },
     { day: 31, months: [2], tags: ['emlak'], title: 'Əmlak vergisinin illik bəyannaməsi',
-      text: function (m, y) { return (y - 1) + '-ci il üzrə müəssisələrin əmlak vergisi bəyannaməsi.'; } },
+      text: function (m, y) { return yil(y - 1) + ' il üzrə müəssisələrin əmlak vergisi bəyannaməsi.'; } },
     { day: 15, months: [7, 10], tags: ['emlak'], title: 'Torpaq vergisinin ödənişi',
-      text: function (m, y) { return y + '-ci il üzrə müəssisələrin torpaq vergisinin ' + (m === 7 ? 'birinci' : 'ikinci') + ' yarısı.'; } }
+      text: function (m, y) { return yil(y) + ' il üzrə müəssisələrin torpaq vergisinin ' + (m === 7 ? 'birinci' : 'ikinci') + ' yarısı.'; } }
   ];
 
   function qLabel(m, y) {
     var q = Q_NAMES[m / 3];
-    return EN ? q + ' ' + (m === 0 ? (y - 1) : y) : (m === 0 ? (y - 1) : y) + '-ci il ' + q;
+    if (RU) return q + ' ' + (m === 0 ? (y - 1) : y) + ' г.';
+    return EN ? q + ' ' + (m === 0 ? (y - 1) : y) : yil(m === 0 ? (y - 1) : y) + ' il ' + q;
   }
 
   if (EN) {
@@ -102,6 +121,28 @@
       ['Land tax payment', function (m, y) { return (m === 7 ? 'First' : 'Second') + ' half of companies\' land tax for ' + y + '.'; }]
     ];
     if (EN_RULES.length === RULES.length) RULES.forEach(function (r, i) { r.title = EN_RULES[i][0]; r.text = EN_RULES[i][1]; });
+  }
+  if (RU) {
+    var pm = function (m) { return RU_MON_NOM[(m + 11) % 12]; };
+    var RU_RULES = [
+      ['Взносы социального страхования', function (m) { return 'Взносы на обязательное социальное страхование, страхование от безработицы и медицинское страхование за ' + pm(m) + '.'; }],
+      ['Декларация и уплата НДС', function (m) { return 'Подача декларации и уплата НДС за ' + pm(m) + '.'; }],
+      ['Уплата подоходного налога с зарплаты', function (m) { return 'Перечисление подоходного налога, удержанного с зарплаты, за ' + pm(m) + '.'; }],
+      ['Акцизы, налог на добычу и дорожный налог', function (m) { return 'Декларации и платежи по акцизам, налогу на добычу и дорожному налогу (производители топлива) за ' + pm(m) + ' (если применимо).'; }],
+      ['Упрощённый налог при снятии наличных', function (m) { return 'Декларация за ' + pm(m) + ' (если снимались наличные).'; }],
+      ['Текущие платежи по налогу на прибыль', function (m, y) { return 'Текущий платёж и расчёт за ' + qLabel(m, y) + '.'; }],
+      ['Текущие платежи по подоходному налогу', function (m, y) { return 'Текущий платёж подоходного налога ИП за ' + qLabel(m, y) + '.'; }],
+      ['Декларация и уплата упрощённого налога', function (m, y) { return 'Подача декларации и уплата налога за ' + qLabel(m, y) + '.'; }],
+      ['Единая декларация', function (m, y) { return 'Единая декларация по подоходному налогу, социальному страхованию, страхованию от безработицы и медицинскому страхованию за ' + qLabel(m, y) + '.'; }],
+      ['Налог у источника (выплаты не по найму)', function (m, y) { return 'Уплата и декларация налога, удержанного с аренды, услуг и других выплат, за ' + qLabel(m, y) + ' (если применимо).'; }],
+      ['Текущий платёж по налогу на имущество', function (m, y) { return 'Текущий платёж налога на имущество предприятий за ' + ['I', 'II', 'III', 'IV'][Math.floor(m / 3)] + ' квартал ' + y + ' г. (20% налога прошлого года).'; }],
+      ['Декларация по земельному налогу', function (m, y) { return 'Декларация предприятий по земельному налогу за ' + (y - 1) + ' г.'; }],
+      ['Годовая декларация по налогу на прибыль', function (m, y) { return 'Декларация и окончательный платёж за ' + (y - 1) + ' г.'; }],
+      ['Годовая декларация по подоходному налогу', function (m, y) { return 'Декларация ИП и окончательный платёж за ' + (y - 1) + ' г.'; }],
+      ['Годовая декларация по налогу на имущество', function (m, y) { return 'Декларация предприятий по налогу на имущество за ' + (y - 1) + ' г.'; }],
+      ['Уплата земельного налога', function (m, y) { return (m === 7 ? 'Первая' : 'Вторая') + ' половина земельного налога предприятий за ' + y + ' г.'; }]
+    ];
+    if (RU_RULES.length === RULES.length) RULES.forEach(function (r, i) { r.title = RU_RULES[i][0]; r.text = RU_RULES[i][1]; });
   }
 
   function isHoliday(d) {
@@ -141,14 +182,14 @@
 
   function leftBadge(d) {
     var n = daysLeft(d);
-    if (n < 0) return '<span class="tq-badge past">' + (EN ? 'Passed' : 'Keçib') + '</span>';
-    if (n === 0) return '<span class="tq-badge today">' + (EN ? 'Today' : 'Bu gün') + '</span>';
-    if (n <= 5) return '<span class="tq-badge soon">' + n + (EN ? (n === 1 ? ' day left' : ' days left') : ' gün qalıb') + '</span>';
-    return '<span class="tq-badge">' + n + (EN ? ' days left' : ' gün qalıb') + '</span>';
+    if (n < 0) return '<span class="tq-badge past">' + T3('Keçib', 'Passed', 'Прошёл') + '</span>';
+    if (n === 0) return '<span class="tq-badge today">' + T3('Bu gün', 'Today', 'Сегодня') + '</span>';
+    if (n <= 5) return '<span class="tq-badge soon">' + n + T3(' gün qalıb', n === 1 ? ' day left' : ' days left', ' дн. осталось') + '</span>';
+    return '<span class="tq-badge">' + n + T3(' gün qalıb', ' days left', ' дн. осталось') + '</span>';
   }
 
   function groupHTML(g, compact) {
-    var shiftNote = g.shifted ? '<p class="tq-shift">' + (EN ? g.nominal.getDate() + ' ' + MONTHS[g.nominal.getMonth()] + ' is a non-working day, so the deadline moves to the next working day.' : g.nominal.getDate() + ' ' + MONTHS[g.nominal.getMonth()] + ' qeyri-iş gününə düşdüyü üçün son gün növbəti iş günüdür.') + '</p>' : '';
+    var shiftNote = g.shifted ? '<p class="tq-shift">' + (RU ? g.nominal.getDate() + ' ' + MONTHS[g.nominal.getMonth()] + ' — нерабочий день, поэтому срок переносится на следующий рабочий день.' : EN ? g.nominal.getDate() + ' ' + MONTHS[g.nominal.getMonth()] + ' is a non-working day, so the deadline moves to the next working day.' : g.nominal.getDate() + ' ' + MONTHS[g.nominal.getMonth()] + ' qeyri-iş gününə düşdüyü üçün son gün növbəti iş günüdür.') + '</p>' : '';
     var items = g.items.map(function (it) {
       var tags = compact ? '' : '<span class="tq-tags">' + it.tags.map(function (t) { return '<span class="tq-tag">' + esc(TAGS[t]) + '</span>'; }).join('') + '</span>';
       return '<li><strong>' + esc(it.title) + '</strong><span>' + esc(it.text) + '</span>' + tags + '</li>';
@@ -173,13 +214,13 @@
   function fold(line) { var out = [], i = 0; while (line.length - i > 70) { out.push(line.slice(i, i + 70)); i += 70; } out.push(line.slice(i)); return out.join('\r\n '); }
   function ics(filter) {
     var t = today(), y = t.getFullYear(), m = t.getMonth();
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TaxNotes.az//Vergi teqvimi//AZ', 'CALSCALE:GREGORIAN', (EN ? 'X-WR-CALNAME:Tax calendar — TaxNotes.az' : 'X-WR-CALNAME:Vergi təqvimi — TaxNotes.az')];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TaxNotes.az//Vergi teqvimi//AZ', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + T3('Vergi təqvimi', 'Tax calendar', 'Налоговый календарь') + ' — TaxNotes.az'];
     for (var i = 0; i < 12; i++) {
       monthDeadlines(y, m, filter).forEach(function (g, gi) {
         var ds = g.date.getFullYear() + String(g.date.getMonth() + 1).padStart(2, '0') + String(g.date.getDate()).padStart(2, '0');
         var de = new Date(g.date.getTime()); de.setDate(de.getDate() + 1);
         var dE = de.getFullYear() + String(de.getMonth() + 1).padStart(2, '0') + String(de.getDate()).padStart(2, '0');
-        var summary = g.items.length === 1 ? g.items[0].title : (EN ? 'Tax deadline: ' + g.items.length + ' obligations' : 'Vergi son tarixi: ' + g.items.length + ' öhdəlik');
+        var summary = g.items.length === 1 ? g.items[0].title : T3('Vergi son tarixi: ' + g.items.length + ' öhdəlik', 'Tax deadline: ' + g.items.length + ' obligations', 'Налоговый срок: обязательств — ' + g.items.length);
         var desc = g.items.map(function (it) { return '• ' + it.title + ': ' + it.text; }).join('\\n') + '\\n\\nTaxNotes.az — +994 99 303 80 60';
         lines.push('BEGIN:VEVENT', 'UID:' + ds + '-' + gi + '-' + (filter || []).join('') + '@taxnotes.az', 'DTSTAMP:' + ds + 'T000000Z',
           'DTSTART;VALUE=DATE:' + ds, 'DTEND;VALUE=DATE:' + dE, fold('SUMMARY:' + icsText(summary)), fold('DESCRIPTION:' + icsText(desc).replace(/\\\\n/g, '\\n')),
@@ -214,7 +255,7 @@
     title.textContent = MONTHS_CAP[state.m] + ' ' + state.y;
     var gs = monthDeadlines(state.y, state.m, state.filter);
     list.innerHTML = gs.length ? gs.map(function (g) { return groupHTML(g, false); }).join('')
-      : '<p class="tq-empty">' + (EN ? 'No deadlines this month for the selected categories.' : 'Seçdiyiniz kateqoriya üzrə bu ay son tarix yoxdur.') + '</p>';
+      : '<p class="tq-empty">' + T3('Seçdiyiniz kateqoriya üzrə bu ay son tarix yoxdur.', 'No deadlines this month for the selected categories.', 'В этом месяце по выбранным категориям сроков нет.') + '</p>';
   }
   function move(d) { state.m += d; if (state.m < 0) { state.m = 11; state.y--; } if (state.m > 11) { state.m = 0; state.y++; } render(); }
 
@@ -232,7 +273,7 @@
     var blob = new Blob([ics(state.filter)], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = EN ? 'tax-calendar-taxnotes.ics' : 'vergi-teqvimi-taxnotes.ics';
+    a.download = T3('vergi-teqvimi-taxnotes.ics', 'tax-calendar-taxnotes.ics', 'nalogovyj-kalendar-taxnotes.ics');
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });

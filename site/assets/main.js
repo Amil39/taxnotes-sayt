@@ -2,7 +2,21 @@
 (function () {
   'use strict';
   var WA_NUMBER = '994993038060';
-  var EN = document.documentElement.lang === 'en';
+  var EN = document.documentElement.lang === 'en', RU = document.documentElement.lang === 'ru';
+
+  // Ölçmə: Google Analytics hadisələri (zəng, WhatsApp, Instagram klikləri)
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (err) {}
+  }
+  window.tnTrack = track;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href'), where = location.pathname;
+    if (h.indexOf('tel:') === 0) track('phone_click', { link_url: h, page_path: where });
+    else if (h.indexOf('wa.me') !== -1) track('whatsapp_click', { page_path: where });
+    else if (h.indexOf('instagram.com') !== -1) track('instagram_click', { page_path: where });
+  }, true);
   var yr = document.getElementById('il');
   if (yr) yr.textContent = new Date().getFullYear();
 
@@ -12,7 +26,7 @@
   function setMenu(open) {
     mnav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? (EN ? 'Close menu' : 'Menyunu bağla') : (EN ? 'Open menu' : 'Menyunu aç'));
+    menuBtn.setAttribute('aria-label', open ? (EN ? 'Close menu' : RU ? 'Закрыть меню' : 'Menyunu bağla') : (EN ? 'Open menu' : RU ? 'Открыть меню' : 'Menyunu aç'));
   }
   menuBtn.addEventListener('click', function () { setMenu(!mnav.classList.contains('open')); });
   mnav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
@@ -55,7 +69,8 @@
       var err = document.getElementById('sq-err'), q = t.value.trim();
       if (!q) { err.hidden = false; t.setAttribute('aria-invalid', 'true'); t.focus(); return; }
       err.hidden = true; t.removeAttribute('aria-invalid');
-      var msg = (EN ? 'Hello! I have a question from the TaxNotes.az website:\n\n' : 'Salam! TaxNotes.az saytından sualım var:\n\n') + q + (ad ? '\n\n' + ad : '');
+      var msg = (EN ? 'Hello! I have a question from the TaxNotes.az website:\n\n' : RU ? 'Здравствуйте! У меня вопрос с сайта TaxNotes.az:\n\n' : 'Salam! TaxNotes.az saytından sualım var:\n\n') + q + (ad ? '\n\n' + ad : '');
+      track('generate_lead', { method: 'question_whatsapp' });
       window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   }
@@ -101,7 +116,7 @@
   [svcEl, msgEl].forEach(function (el) { el.addEventListener('input', function () { status.hidden = true; }); });
 
   function buildLink() {
-    var L = EN ? ['Hello! Enquiry from the website (English):', 'Name', 'Phone', 'Service', 'Note'] : ['Salam! Saytdan müraciət:', 'Ad', 'Telefon', 'Xidmət', 'Qeyd'];
+    var L = EN ? ['Hello! Enquiry from the website (English):', 'Name', 'Phone', 'Service', 'Note'] : RU ? ['Здравствуйте! Заявка с сайта (русский):', 'Имя', 'Телефон', 'Услуга', 'Примечание'] : ['Salam! Saytdan müraciət:', 'Ad', 'Telefon', 'Xidmət', 'Qeyd'];
     var text = L[0] +
       '\n' + L[1] + ': ' + nameEl.value.trim() +
       '\n' + L[2] + ': ' + telEl.value.trim() +
@@ -110,21 +125,36 @@
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
+  var okBox = document.getElementById('status-ok'), errBox = document.getElementById('status-err');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var kanal = (e.submitter && e.submitter.getAttribute('data-kanal')) || 'wa';
     var digits = telEl.value.replace(/\D/g, '');
     var badName = nameEl.value.trim().length < 2;
     var badTel = digits.length < 9 || digits.length > 12;
     showErr(nameEl, nameErr, badName);
     showErr(telEl, telErr, badTel);
+    status.hidden = true; if (okBox) okBox.hidden = true; if (errBox) errBox.hidden = true;
     if (badName || badTel) {
-      status.hidden = true;
       (badName ? nameEl : telEl).focus();
+      return;
+    }
+    if (kanal === 'sayt') {
+      var btn = e.submitter; if (btn) btn.disabled = true;
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          track('generate_lead', { method: 'site_form', service: svcEl.value });
+          form.reset(); okBox.hidden = false;
+        })
+        .catch(function () { errBox.hidden = false; })
+        .then(function () { if (btn) btn.disabled = false; });
       return;
     }
     var link = buildLink();
     fallback.href = link;
     status.hidden = false;
+    track('generate_lead', { method: 'whatsapp_form', service: svcEl.value });
     window.open(link, '_blank', 'noopener,noreferrer');
   });
 

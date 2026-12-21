@@ -431,3 +431,33 @@ h1, h2, h3, .h2 { font-weight: 600; letter-spacing: 0; }
 @media (max-width: 560px) { .xb-grid { grid-template-columns: 1fr; } .xb-take { padding: 20px; } }
 .sec > .wrap.xb-wrap { display: block; }
 .xb-chips + .xb-grid { margin-top: -16px; }
+
+/* 2026-12-21: komanda bioqrafiyaları */
+.member .bio { font-size: 15px; line-height: 1.6; color: var(--ink); margin: 2px 0 0; }
+@media (max-width: 700px) { .member .bio { font-size: 14px; } }
+.xb-home .xb-card h3 { font-size: 19px; line-height: 1.3; margin: 8px 20px 0; }
+.xb-home + p, .tq-bar + .xb-grid { margin-top: 0; }
+
+/* 2026-12-21: genişləndirilmiş aşağı menyu */
+.site-footer .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; align-items: start; padding-top: 40px; padding-bottom: 24px; }
+.site-footer .foot-brand p { margin: 12px 0 0; line-height: 1.6; }
+.site-footer a { color: #E8E2D2; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .foot-col { display: flex; flex-direction: column; gap: 8px; }
+.site-footer .foot-col a { padding: 2px 0; }
+.site-footer .foot-h { color: var(--mint); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 4px; }
+.site-footer .foot-bottom { display: block; border-top: 1px solid var(--line-dark); padding-top: 16px; padding-bottom: 20px; font-size: 13px; color: #B9B3A2; }
+@media (max-width: 860px) { .site-footer .foot-grid { grid-template-columns: 1fr 1fr; } .site-footer .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .site-footer .foot-grid { grid-template-columns: 1fr; } }
+.form-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.err-box { color: #8A2B1F; }
+.prose-wrap { max-width: 780px; }
+.prose-wrap h2 { font-size: 24px; margin: 32px 0 10px; }
+.prose-wrap p, .prose-wrap li { font-size: 17px; line-height: 1.7; }
+.prose-wrap ul { padding-left: 20px; display: grid; gap: 8px; }
+.sec > .wrap.prose-wrap { display: block; }
+
+/* Uzun sözlər (rus dili) dar ekranda daşmasın */
+h1, h2, h3 { overflow-wrap: break-word; }
+html[lang="ru"] h1, html[lang="ru"] h2 { hyphens: auto; -webkit-hyphens: auto; }
+@media (max-width: 380px) { html[lang="ru"] .hero h1 { font-size: 34px; } }
