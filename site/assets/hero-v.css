@@ -67,3 +67,33 @@
   .hero-v .panel h2 { border-right: 0; padding-right: 0; }
   .hero-v::before { background: linear-gradient(180deg, rgba(14,38,28,.45) 0%, rgba(16,42,31,.78) 40%, rgba(16,42,31,.95) 100%); }
 }
+
+/* E: qüllələr günəş şüalarını əks etdirir (real foto) */
+.hero-e .hero-bg img { object-position: 70% 60%; }
+.hero-e::before { background: linear-gradient(90deg, rgba(14,38,28,.95) 0%, rgba(18,46,34,.85) 34%, rgba(20,50,37,.35) 62%, rgba(20,50,37,.05) 100%), linear-gradient(0deg, rgba(14,38,28,.55) 0%, rgba(14,38,28,0) 35%); }
+
+/* F: eyni axşam fotosu + qürub işığı (CSS ilə) */
+.hero-f .hero-bg img { filter: sepia(.28) saturate(1.25) brightness(1.04) hue-rotate(-8deg); }
+.hero-sun { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero-sun i { position: absolute; display: block; }
+/* günəş diski və halə — üfüqdə, qüllələrin arxasında */
+.hero-sun .disc { left: 78%; top: 58%; width: 46vmax; height: 46vmax; transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,228,160,.95) 0%, rgba(255,190,100,.55) 6%, rgba(240,140,60,.28) 18%, rgba(220,110,50,.12) 34%, rgba(200,90,40,0) 60%);
+  mix-blend-mode: screen; animation: tn-sunpulse 7s ease-in-out infinite alternate; }
+/* şüalar — çox yavaş fırlanır */
+.hero-sun .rays { left: 78%; top: 58%; width: 140vmax; height: 140vmax; transform: translate(-50%,-50%); border-radius: 50%; opacity: .5; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgba(255,214,140,.16) 0deg 2.5deg, rgba(255,214,140,0) 2.5deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 18%, transparent 46%); mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 18%, transparent 46%);
+  animation: tn-rays 90s linear infinite; }
+/* dənizdə qızılı əks — parıldayan zolaq */
+.hero-sun .glint { left: 64%; right: 4%; top: 72%; bottom: 0; mix-blend-mode: screen; opacity: .8;
+  background: repeating-linear-gradient(180deg, rgba(255,205,120,0) 0 6px, rgba(255,205,120,.35) 6px 8px, rgba(255,205,120,0) 8px 15px);
+  -webkit-mask: radial-gradient(60% 90% at 55% 0%, #000 0%, transparent 75%); mask: radial-gradient(60% 90% at 55% 0%, #000 0%, transparent 75%);
+  animation: tn-glint 4s linear infinite; }
+/* ümumi isti tonlama */
+.hero-sun .warm { inset: 0; background: linear-gradient(200deg, rgba(255,160,70,.22) 0%, rgba(255,140,60,.10) 35%, rgba(0,0,0,0) 65%); mix-blend-mode: soft-light; }
+@keyframes tn-sunpulse { from { opacity: .85; transform: translate(-50%,-50%) scale(.96); } to { opacity: 1; transform: translate(-50%,-50%) scale(1.04); } }
+@keyframes tn-rays { to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes tn-glint { to { background-position: 0 30px; } }
+@media (max-width: 900px) { .hero-sun .disc { left: 80%; top: 30%; } .hero-sun .rays { left: 80%; top: 30%; } .hero-sun .glint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-sun i { animation: none !important; } }
