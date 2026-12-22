@@ -69,8 +69,12 @@
 }
 
 /* E: qüllələr günəş şüalarını əks etdirir (real foto) */
-.hero-e .hero-bg img { object-position: 70% 100%; transform-origin: 70% 100%; }
-.hero-e::before { background: linear-gradient(90deg, rgba(14,38,28,.95) 0%, rgba(18,46,34,.85) 34%, rgba(20,50,37,.35) 62%, rgba(20,50,37,.05) 100%), linear-gradient(0deg, rgba(14,38,28,.55) 0%, rgba(14,38,28,0) 35%); }
+.hero-e { background: #12291f; }
+.hero-e .hero-bg { left: 34%; }
+.hero-e .hero-bg::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: 1; background: linear-gradient(90deg, #12291f 0%, rgba(18,41,31,0) 100%); }
+.hero-e .hero-bg img { object-position: 60% 70%; transform-origin: 65% 60%; }
+@media (max-width: 900px) { .hero-e .hero-bg { left: 0; } .hero-e .hero-bg::before { display: none; } }
+.hero-e::before { background: linear-gradient(90deg, rgba(14,38,28,.6) 0%, rgba(18,46,34,.3) 34%, rgba(20,50,37,0) 55%), linear-gradient(0deg, rgba(14,38,28,.55) 0%, rgba(14,38,28,0) 35%); }
 
 /* F: eyni axşam fotosu + qürub işığı (CSS ilə) */
 .hero-f .hero-bg img { filter: sepia(.28) saturate(1.25) brightness(1.04) hue-rotate(-8deg); }
