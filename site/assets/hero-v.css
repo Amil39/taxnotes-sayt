@@ -1,7 +1,7 @@
 /* ===== Ana səhifə hero: foto + yüngül animasiya (variantlar) ===== */
 .hero-v { position: relative; overflow: hidden; isolation: isolate; }
 .hero-v .wrap { position: relative; z-index: 2; min-height: clamp(520px, 72vh, 700px); }
-.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: var(--focus, 70% 50%); animation: tn-zoom 26s ease-in-out infinite alternate; }
 .hero-v::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(14,38,28,.96) 0%, rgba(18,46,34,.88) 34%, rgba(20,50,37,.45) 62%, rgba(20,50,37,.15) 100%),
@@ -18,7 +18,7 @@
 .hero-v .panel { animation: tn-rise 1s cubic-bezier(.2,.7,.2,1) .45s both; }
 .hero-credit { position: absolute; right: 14px; bottom: 10px; z-index: 2; margin: 0; font-size: 11.5px; color: rgba(247,244,236,.62); }
 .hero-credit a { color: inherit; }
-@keyframes tn-zoom { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+@keyframes tn-zoom { from { transform: scale(1.02); } to { transform: scale(1.08); } }
 @keyframes tn-sweep { 0% { left: -45%; } 55%, 100% { left: 120%; } }
 @keyframes tn-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -26,9 +26,12 @@
 .hero-b .hero-bg { left: 42%; }
 .hero-b .hero-bg::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; z-index: 1; background: linear-gradient(90deg, var(--navy) 0%, rgba(31,74,56,0) 100%); }
 .hero-b::before { background: linear-gradient(0deg, rgba(14,38,28,.5) 0%, rgba(14,38,28,0) 40%); }
-.hero-b .hero-bg img { filter: saturate(.9) contrast(1.05); }
+.hero-b .hero-bg img { filter: saturate(.9) contrast(1.05); object-position: 18% 50%; }
 /* C: isti kabinet — bir az daha tünd örtük */
 .hero-c::before { background: linear-gradient(90deg, rgba(12,32,24,.97) 0%, rgba(16,40,30,.9) 38%, rgba(18,44,33,.5) 66%, rgba(18,44,33,.22) 100%), linear-gradient(0deg, rgba(12,32,24,.6) 0%, rgba(12,32,24,0) 35%); }
+
+.hero-c .hero-bg { transform: scaleX(-1); }
+.hero-c .hero-bg img { object-position: 40% 60%; }
 
 /* D: fotosuz — animasiyalı qızılı xətlər */
 .hero-d { background: radial-gradient(120% 90% at 85% 40%, #2b6149 0%, #1F4A38 45%, #143326 100%); }
