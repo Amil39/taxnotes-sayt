@@ -54,3 +54,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-bg img, .hero-v::after, .hero-v .hero-text > *, .hero-v .panel, .hero-lines path, .hero-d::before { animation: none !important; }
 }
+
+/* Check-Up kartı: sağdan götürülür, mətnin altında üfüqi zolaq kimi — foto açıq qalır */
+.hero-v .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 34px; }
+.hero-v .hero-text { flex: none; max-width: 700px; }
+.hero-v .panel { flex: none; width: min(100%, 760px); flex-direction: row; align-items: center; gap: 22px; padding: 16px 22px; border-radius: 14px; }
+.hero-v .panel h2 { font-size: 18px; white-space: nowrap; flex: none; padding-right: 22px; border-right: 1px solid rgba(233,217,166,.3); }
+.hero-v .panel p { font-size: 15px; line-height: 1.5; flex: 1; }
+.hero-v .panel a { white-space: nowrap; flex: none; }
+@media (max-width: 900px) {
+  .hero-v .panel { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero-v .panel h2 { border-right: 0; padding-right: 0; }
+  .hero-v::before { background: linear-gradient(180deg, rgba(14,38,28,.45) 0%, rgba(16,42,31,.78) 40%, rgba(16,42,31,.95) 100%); }
+}
