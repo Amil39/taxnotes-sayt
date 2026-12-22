@@ -1,0 +1,53 @@
+/* ===== Ana səhifə hero: foto + yüngül animasiya (variantlar) ===== */
+.hero-v { position: relative; overflow: hidden; isolation: isolate; }
+.hero-v .wrap { position: relative; z-index: 2; min-height: clamp(520px, 72vh, 700px); }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: var(--focus, 70% 50%); animation: tn-zoom 26s ease-in-out infinite alternate; }
+.hero-v::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(14,38,28,.96) 0%, rgba(18,46,34,.88) 34%, rgba(20,50,37,.45) 62%, rgba(20,50,37,.15) 100%),
+              linear-gradient(0deg, rgba(14,38,28,.55) 0%, rgba(14,38,28,0) 35%); }
+/* qızılı işıq zolağı — çox yavaş keçir */
+.hero-v::after { content: ""; position: absolute; z-index: 1; top: -30%; bottom: -30%; width: 38%; left: -45%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(232,201,128,0) 0%, rgba(232,201,128,.10) 45%, rgba(255,236,190,.16) 50%, rgba(232,201,128,.10) 55%, rgba(232,201,128,0) 100%);
+  transform: skewX(-12deg); animation: tn-sweep 11s ease-in-out 1.5s infinite; mix-blend-mode: screen; }
+.hero-v h1 em { font-style: italic; color: var(--mint); font-weight: 700; }
+.hero-v .panel { background: rgba(22,52,39,.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(233,217,166,.28); }
+.hero-v .hero-text > * { animation: tn-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-v .hero-text > :nth-child(2) { animation-delay: .08s; } .hero-v .hero-text > :nth-child(3) { animation-delay: .16s; }
+.hero-v .hero-text > :nth-child(4) { animation-delay: .24s; } .hero-v .hero-text > :nth-child(n+5) { animation-delay: .32s; }
+.hero-v .panel { animation: tn-rise 1s cubic-bezier(.2,.7,.2,1) .45s both; }
+.hero-credit { position: absolute; right: 14px; bottom: 10px; z-index: 2; margin: 0; font-size: 11.5px; color: rgba(247,244,236,.62); }
+.hero-credit a { color: inherit; }
+@keyframes tn-zoom { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+@keyframes tn-sweep { 0% { left: -45%; } 55%, 100% { left: 120%; } }
+@keyframes tn-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* B: şəkil yalnız sağ yarıda, sol tərəf düz yaşıl */
+.hero-b .hero-bg { left: 42%; }
+.hero-b .hero-bg::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; z-index: 1; background: linear-gradient(90deg, var(--navy) 0%, rgba(31,74,56,0) 100%); }
+.hero-b::before { background: linear-gradient(0deg, rgba(14,38,28,.5) 0%, rgba(14,38,28,0) 40%); }
+.hero-b .hero-bg img { filter: saturate(.9) contrast(1.05); }
+/* C: isti kabinet — bir az daha tünd örtük */
+.hero-c::before { background: linear-gradient(90deg, rgba(12,32,24,.97) 0%, rgba(16,40,30,.9) 38%, rgba(18,44,33,.5) 66%, rgba(18,44,33,.22) 100%), linear-gradient(0deg, rgba(12,32,24,.6) 0%, rgba(12,32,24,0) 35%); }
+
+/* D: fotosuz — animasiyalı qızılı xətlər */
+.hero-d { background: radial-gradient(120% 90% at 85% 40%, #2b6149 0%, #1F4A38 45%, #143326 100%); }
+.hero-d::before { background: radial-gradient(40% 50% at 78% 45%, rgba(232,201,128,.16), rgba(232,201,128,0) 70%); animation: tn-glow 9s ease-in-out infinite alternate; }
+.hero-lines { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.hero-lines path { fill: none; stroke: #E9D9A6; stroke-width: 1.2; opacity: .3; stroke-dasharray: 6 10; animation: tn-dash 40s linear infinite; }
+.hero-lines path:nth-child(2n) { opacity: .18; animation-duration: 55s; animation-direction: reverse; }
+.hero-lines .mono { fill: none; stroke: #A8862B; stroke-width: 1.4; opacity: .55; stroke-dasharray: none; animation: none; }
+@keyframes tn-dash { to { stroke-dashoffset: -800; } }
+@keyframes tn-glow { from { opacity: .7; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+
+@media (max-width: 900px) {
+  .hero-v .wrap { min-height: 0; }
+  .hero-v::before { background: linear-gradient(180deg, rgba(14,38,28,.72) 0%, rgba(16,42,31,.9) 45%, rgba(16,42,31,.97) 100%); }
+  .hero-b .hero-bg { left: 0; }
+  .hero-b .hero-bg::before { display: none; }
+  .hero-d::before { background: radial-gradient(70% 40% at 70% 15%, rgba(232,201,128,.16), rgba(232,201,128,0) 70%); }
+  .hero-credit { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg img, .hero-v::after, .hero-v .hero-text > *, .hero-v .panel, .hero-lines path, .hero-d::before { animation: none !important; }
+}
