@@ -3,3 +3,11 @@
   command = ""
   # site/ qovluğu dəyişməyibsə (yalnız qaralama, qayda, alət dəyişibsə) yayım etmə — kredit qənaəti
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/"
+
+# ŞHV təhlili aləti: ayrıca səhifə, iframe qadağandır, analitika yoxdur
+[[headers]]
+  for = "/shv/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

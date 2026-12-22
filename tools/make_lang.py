@@ -10,7 +10,9 @@ import pathlib
 ROOT = str(pathlib.Path(__file__).resolve().parent.parent / 'site')
 BASE = 'https://taxnotes.az/'
 # Yalnız AZ olan səhifələr (dil düyməsi EN/RU Check-Up səhifəsinə aparır)
-AZ_ONLY_CU = ('risk-testi.html',)
+# səhifə -> EN/RU dil düyməsinin apardığı səhifə
+AZ_ONLY_MAP = {'risk-testi.html': 'checkup.html', 'shv-tehlili.html': 'xidmetler.html'}
+AZ_ONLY_CU = tuple(AZ_ONLY_MAP)
 PAGES = ['index.html', 'xidmetler.html', 'checkup.html', 'paketler.html', 'haqqimizda.html',
          'suallar.html', 'elaqe.html', 'vergi-teqvimi.html', 'lugat.html', 'kecidler.html', 'mexfilik.html']
 LANGS = ['en', 'ru']
@@ -72,7 +74,7 @@ def lang_switch(soup, page, cur):
         box.clear()
         for L in ['az'] + LANGS:
             if cur == 'az':
-                href = page if L == 'az' else (L + '/' if page in ('index.html', 'kalkulyator.html') else (L + '/checkup.html' if page in AZ_ONLY_CU else L + '/' + page))
+                href = page if L == 'az' else (L + '/' if page in ('index.html', 'kalkulyator.html') else (L + '/' + AZ_ONLY_MAP[page] if page in AZ_ONLY_CU else L + '/' + page))
             else:
                 up = '../' if page == 'index.html' else '../' + page
                 href = up if L == 'az' else (('./' if page == 'index.html' else page) if L == cur else ('../' + L + '/' + ('' if page == 'index.html' else page)))
@@ -134,7 +136,7 @@ def build_lang(page, L):
             elif v.split('#')[0] in ('kalkulyator.html',) + AZ_ONLY_CU: el[at] = '../' + v
             elif v.split('#')[0] == 'en.html': el[at] = 'index.html'
     # kalkulyator linkinə qeyd: yalnız AZ
-    for a in soup.find_all('a', href=re.compile(r'^\.\./(kalkulyator|risk-testi)')):
+    for a in soup.find_all('a', href=re.compile(r'^\.\./(kalkulyator|risk-testi|shv-tehlili)')):
         a['hreflang'] = 'az'
     # JSON-LD
     for s in soup.find_all('script', type='application/ld+json'):
