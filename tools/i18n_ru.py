@@ -28,7 +28,7 @@ T = {
 "Sahibkarın sağ əli!": "Правая рука предпринимателя!",
 "Gündəlik uçot, bəyannamələr, vergi orqanı ilə yazışmalar və vergi risklərinin yoxlanılması üzrə biznesinizə dəstək veririk.": "Помогаем бизнесу с ежедневным учётом, декларациями, перепиской с налоговыми органами и проверкой налоговых рисков.",
 "Check-Up haqqında": "О Check-Up",
-"İlkin görüş pulsuzdur.": "Первая консультация бесплатна.",
+"İlkin görüş ödənişsizdir.": "Первая консультация бесплатна.",
 "Uçotunuza əmin deyilsiniz, mühasibi dəyişirsiniz və ya uyğunsuzluq məktubları alırsınız? Əvvəlki dövrləri yoxlayaq və düzəliş planı verək.": "Не уверены в своём учёте, меняете бухгалтера или получаете письма о несоответствиях? Проверим прошлые периоды и дадим план исправлений.",
 "Nə alacağınızı görün →": "Что вы получите →",
 "Sizə nə lazımdır?": "Что вам нужно?",
@@ -166,7 +166,7 @@ T = {
 "Ayrıca": "Отдельно",
 "Müraciət": "Заявка",
 "Təklif alın": "Получить предложение",
-"Qiymət hər müştəri üçün fərdi müəyyənləşir. İlkin görüş pulsuzdur.": "Стоимость определяется индивидуально для каждого клиента. Первая консультация бесплатна.",
+"Qiymət hər müştəri üçün fərdi müəyyənləşir. İlkin görüş ödənişsizdir.": "Стоимость определяется индивидуально для каждого клиента. Первая консультация бесплатна.",
 "Haqqımızda və komandamız | TaxNotes.az": "О нас и наша команда | TaxNotes.az",
 "TaxNotes.az komandası: təsisçi və vəkil Nahid Tağıyev, vergi mütəxəssisi, baş mühasib, mühasiblər və marketoloq. Mühasibat, vergi və hüquq bir komandada.": "Команда TaxNotes.az: учредитель и адвокат Нахид Тагиев, налоговый специалист, главный бухгалтер, бухгалтеры и маркетолог. Бухгалтерия, налоги и право в одной команде.",
 "Mühasibat, vergi və hüquq bir komandada": "Бухгалтерия, налоги и право в одной команде",
@@ -203,9 +203,9 @@ T = {
 "Zəhmət olmasa sualınızı yazın.": "Пожалуйста, напишите вопрос.",
 "WhatsApp-da göndərin": "Отправить в WhatsApp",
 "WhatsApp açılacaq, sual mətni hazır olacaq. Orada \"Göndər\" düyməsini basın.": "Откроется WhatsApp с готовым текстом вопроса. Нажмите там «Отправить».",
-"Əlaqə — pulsuz ilkin görüş | TaxNotes.az": "Контакты — бесплатная первая консультация | TaxNotes.az",
+"Əlaqə — ödənişsiz ilkin görüş | TaxNotes.az": "Контакты — бесплатная первая консультация | TaxNotes.az",
 "TaxNotes.az ilə əlaqə: +994 99 303 80 60, WhatsApp, ünvan: Sumqayıt, Azərbaycan prospekti. Azərbaycanın bütün bölgələrinə məsafədən xidmət.": "Контакты TaxNotes.az: +994 99 303 80 60, WhatsApp, офис в Сумгайыте, проспект Азербайджан. Удалённое обслуживание по всему Азербайджану.",
-"Zəng edin, WhatsApp-da yazın və ya formanı doldurun — sizinlə tezliklə əlaqə saxlayaq. İlkin görüş pulsuzdur.": "Позвоните, напишите в WhatsApp или заполните форму — мы скоро свяжемся с вами. Первая консультация бесплатна.",
+"Zəng edin, WhatsApp-da yazın və ya formanı doldurun — sizinlə tezliklə əlaqə saxlayaq. İlkin görüş ödənişsizdir.": "Позвоните, напишите в WhatsApp или заполните форму — мы скоро свяжемся с вами. Первая консультация бесплатна.",
 "Əlaqə məlumatları": "Контактные данные",
 "Telefon:": "Телефон:",
 "Ünvan:": "Адрес:",
@@ -254,7 +254,7 @@ T = {
 "baxın.": ".",
 "“Telefon təqviminə əlavə et” düyməsi seçdiyiniz kateqoriyalar üzrə növbəti 12 ayın son tarixlərini, 3 gün əvvəl xatırlatma ilə yükləyir.": "Кнопка «Добавить в календарь телефона» загружает сроки на 12 месяцев вперёд по выбранным категориям с напоминанием за 3 дня.",
 "Son tarixləri izləməyi bizə həvalə edin": "Доверьте контроль сроков нам",
-"Bəyannamələrinizi vaxtında hazırlayıb təqdim edirik, cərimə riskini azaldırıq. İlkin görüş pulsuzdur.": "Подготовим и подадим декларации вовремя и снизим риск штрафов. Первая консультация бесплатна.",
+"Bəyannamələrinizi vaxtında hazırlayıb təqdim edirik, cərimə riskini azaldırıq. İlkin görüş ödənişsizdir.": "Подготовим и подадим декларации вовремя и снизим риск штрафов. Первая консультация бесплатна.",
 "Vergi terminləri lüğəti | TaxNotes.az": "Словарь налоговых терминов Азербайджана | TaxNotes.az",
 "ƏDV, VÖEN, e-qaimə, kameral məktub, MDSS və digər vergi və mühasibat terminlərinin sadə dildə izahı.": "НДС (ƏDV), VÖEN, электронная накладная, камеральное письмо, MDSS и другие налоговые и бухгалтерские термины Азербайджана простым языком.",
 "Vergi və mühasibat terminlərinin sadə dildə izahı.": "Налоговые и бухгалтерские термины Азербайджана простым языком.",
@@ -366,7 +366,7 @@ T = {
 "Nahid Tağıyev": "Нахид Тагиев",
 "Nə üçün istifadə edirik": "Для чего мы их используем",
 "Nərmin Fərzəliyeva": "Нармин Фарзалиева",
-"Pulsuz alətlər": "Бесплатные инструменты",
+"Ödənişsiz alətlər": "Бесплатные инструменты",
 "Sayt heç vaxt parol, təsdiq kodu, bank kartı və ya şəxsiyyət vəsiqəsi məlumatı istəmir. Elektron kabinetə səlahiyyətli giriş yalnız müqavilə əsasında, təhlükəsiz qaydada razılaşdırılır. Bizim adımızdan belə məlumat istəyən mesaj alsanız, ona cavab verməyin və bizə xəbər verin.": "Сайт никогда не запрашивает пароли, коды подтверждения, данные банковской карты или удостоверения личности. Уполномоченный доступ к электронному кабинету согласовывается только на основании договора и безопасным способом. Если вы получили сообщение от нашего имени с просьбой сообщить такие данные, не отвечайте на него и сообщите нам.",
 "Sayt statistikası üçün Google Analytics kukilərindən istifadə olunur. Brauzerinizin ayarlarından kukiləri silə və ya bloklaya bilərsiniz; saytın əsas funksiyaları bundan asılı deyil.": "Для статистики сайта используются файлы cookie Google Analytics. Вы можете удалить или заблокировать их в настройках браузера; основные функции сайта от этого не зависят.",
 "Sayt statistikası:": "Статистика сайта:",
@@ -412,3 +412,4 @@ T["ŞHV-niz üzrə borc, sərəncamla silinən məbləğlər, sanksiyalar, faiz 
 T["Sahibkarın"] = "Правая рука"
 T["sağ əli."] = "предпринимателя."
 T["Foto:"] = "Фото:"
+T["Ödənişsiz test"] = "Бесплатный тест"

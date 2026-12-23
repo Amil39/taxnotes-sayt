@@ -31,10 +31,11 @@ Mənbə seçimi: rəsmi qurumlar birinci; sonra etibarlı agentliklər (APA, Rep
 - `serh` ("TaxNotes.az şərhi"): 1–2 cümlə, sahibkar üçün praktik nəticə — kimə təsir edir, nəyə diqqət etməli. Zəmanət vermə, "mütləq", "heç bir risk yoxdur" yazma. Layihə hələ qanun deyilsə, bunu açıq de. Vergi faktı yazırsan (dərəcə, müddət, maddə), Vergi Məcəlləsinin hazırkı mətni ilə yoxla; əmin deyilsənsə, ümumi yaz.
 - `menbe`: `{"ad": "...", "url": "..."}` — həmişə orijinal səhifənin linki. Başqa agentliyin xəbərinə istinad edirsə: "Trend (DSK-ya istinadən)".
 - Tarix: `tarix` mənbədəki dərc tarixi (YYYY-MM-DD).
+- Söz seçimi: «pulsuz» əvəzinə həmişə «ödənişsiz», «pullu» əvəzinə «ödənişli» yaz (Amilin tələbi).
 - Siyasətə, partiyalara, şəxslərə qiymət vermə. Ölüm, fəlakət, cinayət xəbərlərini götürmə.
 
 ### 3. Şəkil
-**Əsas qayda: hər xəbərə mövzusuna uyğun, pulsuz və qanuni istifadə olunan foto tap.** Uyğun foto tapılmasa, kateqoriya illüstrasiyasından istifadə et.
+**Əsas qayda: hər xəbərə mövzusuna uyğun, ödənişsiz və qanuni istifadə olunan foto tap.** Uyğun foto tapılmasa, kateqoriya illüstrasiyasından istifadə et.
 
 İcazəli mənbələr (yalnız bunlar):
 - **Unsplash** (unsplash.com) — Unsplash Lisenziyası; şəkli `images.unsplash.com/...` ünvanı ilə birbaşa göstərmək (hotlink) icazəlidir.
